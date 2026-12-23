@@ -22,8 +22,8 @@
 
             <!-- Seller Information -->
             <div>
-                <h2 class="text-lg font-bold text-[#142B45] mb-6 flex items-center gap-2">
-                    <i-data-lucide="user" class="w-5 h-5"></i-data-lucide> Seller Information
+                <h2 class="text-lg font-bold text-[#142B45] mb-6 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="user" class="w-5 h-5"></i> Seller Information
                 </h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
@@ -52,7 +52,7 @@
             <!-- Property Information -->
             <div>
                 <h2 class="text-lg font-bold text-[#142B45] mb-6 flex items-center gap-2">
-                    <i-data-lucide="home" class="w-5 h-5"></i-data-lucide> Property Information
+                    <i data-lucide="home" class="w-5 h-5"></i> Property Information
                 </h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
@@ -117,7 +117,7 @@
             <!-- Property Location -->
             <div>
                 <h2 class="text-lg font-bold text-[#142B45] mb-6 flex items-center gap-2">
-                    <i-data-lucide="map-pin" class="w-5 h-5"></i-data-lucide> Property Location
+                    <i data-lucide="map-pin" class="w-5 h-5"></i> Property Location
                 </h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
@@ -154,7 +154,7 @@
             <!-- Property Images -->
             <div>
                 <h2 class="text-lg font-bold text-[#142B45] mb-6 flex items-center gap-2">
-                    <i-data-lucide="image" class="w-5 h-5"></i-data-lucide> Property Images
+                    <i data-lucide="image" class="w-5 h-5"></i> Property Images
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
