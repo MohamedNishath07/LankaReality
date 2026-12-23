@@ -159,12 +159,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-[#182230] mb-1">Main Property Image <span class="text-red-500">*</span></label>
-                        <input type="file" name="main_image" required accept="image/*" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-[#159B78] outline-none @error('main_image') border-red-500 @enderror">
+                        <input type="file" name="main_image" required accept="image/jpeg,image/png,image/jpg,image/webp,image/*" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-[#159B78] outline-none @error('main_image') border-red-500 @enderror">
                         @error('main_image') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-[#182230] mb-1">Additional Images</label>
-                        <input type="file" name="additional_images[]" multiple accept="image/*" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-[#159B78] outline-none @error('additional_images') border-red-500 @enderror">
+                        <input type="file" name="additional_images[]" multiple accept="image/jpeg,image/png,image/jpg,image/webp,image/*" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-[#159B78] outline-none @error('additional_images') border-red-500 @enderror">
                         @error('additional_images') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                         <p class="text-xs text-[#182230]/50 mt-1">Select multiple images. Max 5MB each.</p>
                     </div>
