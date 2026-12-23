@@ -1,0 +1,181 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\PropertyRequest;
+use App\Models\Property;
+use App\Models\PropertyImage;
+use App\Models\PropertyFeature;
+use App\Models\Province;
+use App\Models\District;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+
+class PropertyController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = Property::with(['province', 'district', 'images'])->latest();
+
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
+
+        $properties = $query->paginate(15)->withQueryString();
+
+        return view('admin.properties.index', compact('properties'));
+    }
+
+    public function create()
+    {
+        $provinces = Province::with('districts')->get();
+        $features = PropertyFeature::orderBy('name')->get();
+
+        return view('admin.properties.create', compact('provinces', 'features'));
+    }
+
+    public function store(PropertyRequest $request)
+    {
+        $data = $request->validated();
+        $data['slug'] = Str::slug($request->title) . '-' . uniqid();
+        $data['reference_number'] = 'PR-' . strtoupper(Str::random(8));
+        $data['user_id'] = auth()->id();
+        $data['is_featured'] = $request->boolean('is_featured');
+
+        $property = Property::create($data);
+
+        if ($request->hasFile('main_image')) {
+            $path = $request->file('main_image')->store('properties', 'public');
+            $property->update(['main_image' => $path]);
+        }
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $i => $img) {
+                $path = $img->store('properties', 'public');
+                PropertyImage::create([
+                    'property_id' => $property->id,
+                    'image_path' => $path,
+                    'sort_order' => $i,
+                ]);
+            }
+        }
+
+        if ($request->filled('features')) {
+            $property->features()->sync($request->features);
+        }
+
+        return redirect()->route('admin.properties.index')->with('success', 'Property created successfully.');
+    }
+
+    public function show(Property $property)
+    {
+        $property->load(['province', 'district', 'features', 'images']);
+
+        return view('admin.properties.show', compact('property'));
+    }
+
+    public function edit(Property $property)
+    {
+        $property->load(['features', 'images']);
+        $provinces = Province::with('districts')->get();
+        $features = PropertyFeature::orderBy('name')->get();
+        $districts = District::where('province_id', $property->province_id)->get();
+
+        return view('admin.properties.edit', compact('property', 'provinces', 'features', 'districts'));
+    }
+
+    public function update(PropertyRequest $request, Property $property)
+    {
+        $data = $request->validated();
+        $data['is_featured'] = $request->boolean('is_featured');
+
+        $property->update($data);
+
+        if ($request->hasFile('main_image')) {
+            if ($property->main_image) {
+                Storage::disk('public')->delete($property->main_image);
+            }
+            $path = $request->file('main_image')->store('properties', 'public');
+            $property->update(['main_image' => $path]);
+        }
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $i => $img) {
+                $path = $img->store('properties', 'public');
+                PropertyImage::create([
+                    'property_id' => $property->id,
+                    'image_path' => $path,
+                    'sort_order' => $property->images()->count() + $i,
+                ]);
+            }
+        }
+
+        $property->features()->sync($request->features ?? []);
+
+        return redirect()->route('admin.properties.index')->with('success', 'Property updated successfully.');
+    }
+
+    public function destroy(Property $property)
+    {
+        if ($property->main_image) {
+            Storage::disk('public')->delete($property->main_image);
+        }
+        foreach ($property->images as $img) {
+            Storage::disk('public')->delete($img->image_path);
+        }
+        $property->delete();
+
+        return redirect()->route('admin.properties.index')->with('success', 'Property deleted successfully.');
+    }
+
+    public function publish(Property $property)
+    {
+        $property->update(['status' => 'published', 'published_at' => now()]);
+
+        return back()->with('success', 'Property published.');
+    }
+
+    public function unpublish(Property $property)
+    {
+        $property->update(['status' => 'draft', 'published_at' => null]);
+
+        return back()->with('success', 'Property unpublished.');
+    }
+
+    public function toggleFeatured(Property $property)
+    {
+        $property->update(['is_featured' => ! $property->is_featured]);
+
+        return back()->with('success', 'Featured status updated.');
+    }
+
+    public function markSold(Property $property)
+    {
+        $property->update(['status' => 'sold']);
+
+        return back()->with('success', 'Property marked as sold.');
+    }
+
+    public function markRented(Property $property)
+    {
+        $property->update(['status' => 'rented']);
+
+        return back()->with('success', 'Property marked as rented.');
+    }
+
+    public function destroyImage(PropertyImage $image)
+    {
+        Storage::disk('public')->delete($image->image_path);
+        $image->delete();
+
+        return back()->with('success', 'Image deleted.');
+    }
+}
