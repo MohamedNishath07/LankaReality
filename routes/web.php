@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 
 // Public routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -54,6 +55,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Protected routes
     Route::middleware('admin')->group(function () {
         Route::get('/dashboard', [DashboardController::class, '__invoke'])->name('dashboard');
+        Route::post('/notifications/{notification}/open', [AdminNotificationController::class, 'open'])->name('notifications.open');
 
         // Property Management
         Route::resource('properties', AdminPropertyController::class);

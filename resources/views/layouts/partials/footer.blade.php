@@ -1,11 +1,11 @@
-<footer class="bg-[#142B45] text-white mt-auto">
+<footer class="bg-primary text-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
             <div class="col-span-1 md:col-span-1">
                 @if (!empty($settings['logo']))
                     <img src="{{ asset('storage/' . $settings['logo']) }}" alt="Logo" class="h-10 w-auto mb-4">
                 @else
-                    <div class="h-10 w-10 bg-[#159B78] rounded-lg flex items-center justify-center text-white font-bold text-lg mb-4">
+                    <div class="h-10 w-10 bg-secondary rounded-lg flex items-center justify-center text-white font-bold text-lg mb-4">
                         {{ strtoupper(substr($settings['website_name'] ?? 'LR', 0, 2)) }}
                     </div>
                 @endif
@@ -24,10 +24,10 @@
             <div>
                 <h4 class="text-white font-semibold mb-6">Quick Links</h4>
                 <ul class="space-y-3 text-sm">
-                    <li><a href="{{ route('home') }}" class="text-[#159B78] hover:text-white transition">Home</a></li>
-                    <li><a href="{{ route('properties.index') }}" class="text-[#159B78] hover:text-white transition">Properties</a></li>
-                    <li><a href="{{ route('pages.about') }}" class="text-[#159B78] hover:text-white transition">About</a></li>
-                    <li><a href="{{ route('pages.contact') }}" class="text-[#159B78] hover:text-white transition">Contact</a></li>
+                    <li><a href="{{ route('home') }}" class="text-secondary hover:text-white transition">Home</a></li>
+                    <li><a href="{{ route('properties.index') }}" class="text-secondary hover:text-white transition">Properties</a></li>
+                    <li><a href="{{ route('pages.about') }}" class="text-secondary hover:text-white transition">About</a></li>
+                    <li><a href="{{ route('pages.contact') }}" class="text-secondary hover:text-white transition">Contact</a></li>
                 </ul>
             </div>
 
@@ -45,7 +45,7 @@
         <div class="border-t border-[#1e3a5f] pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-[#EEF2F6]">
             <p>{{ $settings['copyright_text'] ?? '&copy; 2026 LankaRealty. All rights reserved.' }}</p>
             <div class="flex gap-4 mt-4 md:mt-0">
-                <a href="https://wa.me/{{ str_replace('+', '', $settings['whatsapp_number'] ?? '94770000000') }}" class="text-[#159B78] hover:text-white transition">WhatsApp</a>
+                <a href="https://wa.me/{{ str_replace('+', '', $settings['whatsapp_number'] ?? '94770000000') }}" class="text-secondary hover:text-white transition">WhatsApp</a>
             </div>
         </div>
     </div>

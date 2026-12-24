@@ -8,7 +8,7 @@
 
         <div>
             <label class="block text-sm font-medium text-[#182230] mb-2">Category *</label>
-            <select name="category" required class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
+            <select name="category" id="property-category" required class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
                 @foreach(['land'=>'Land','house'=>'House','apartment'=>'Apartment','commercial'=>'Commercial','other'=>'Other'] as $v=>$l)
                     <option value="{{ $v }}" {{ old('category', $property->category ?? '') === $v ? 'selected' : '' }}>{{ $l }}</option>
                 @endforeach
@@ -67,17 +67,17 @@
             <input type="text" name="address" value="{{ old('address', $property->address ?? '') }}" class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
         </div>
 
-        <div>
+        <div data-residential-field class="{{ in_array(old('category', $property->category ?? ''), ['house', 'apartment'], true) ? '' : 'hidden' }}">
             <label class="block text-sm font-medium text-[#182230] mb-2">Bedrooms</label>
             <input type="number" name="bedrooms" value="{{ old('bedrooms', $property->bedrooms ?? '') }}" min="0" class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
         </div>
 
-        <div>
+        <div data-residential-field class="{{ in_array(old('category', $property->category ?? ''), ['house', 'apartment'], true) ? '' : 'hidden' }}">
             <label class="block text-sm font-medium text-[#182230] mb-2">Bathrooms</label>
             <input type="number" name="bathrooms" value="{{ old('bathrooms', $property->bathrooms ?? '') }}" min="0" class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
         </div>
 
-        <div>
+        <div data-land-size-field class="{{ old('category', $property->category ?? '') === 'commercial' ? 'hidden' : '' }}">
             <label class="block text-sm font-medium text-[#182230] mb-2">Land Size</label>
             <div class="flex gap-2">
                 <input type="number" name="land_size" value="{{ old('land_size', $property->land_size ?? '') }}" min="0" step="0.01" class="flex-1 px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
@@ -89,7 +89,7 @@
             </div>
         </div>
 
-        <div>
+        <div data-building-size-field class="{{ in_array(old('category', $property->category ?? ''), ['house', 'apartment', 'commercial'], true) ? '' : 'hidden' }}">
             <label class="block text-sm font-medium text-[#182230] mb-2">Building Size</label>
             <div class="flex gap-2">
                 <input type="number" name="building_size" value="{{ old('building_size', $property->building_size ?? '') }}" min="0" step="0.01" class="flex-1 px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
@@ -155,6 +155,38 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    const categorySelect = document.getElementById('property-category');
+    const residentialFields = document.querySelectorAll('[data-residential-field]');
+    const landSizeField = document.querySelector('[data-land-size-field]');
+    const buildingSizeField = document.querySelector('[data-building-size-field]');
+    if (categorySelect) {
+        const updateCategoryFields = function() {
+            const category = categorySelect.value;
+            const showResidentialFields = ['house', 'apartment'].includes(category);
+            residentialFields.forEach(field => {
+                field.classList.toggle('hidden', !showResidentialFields);
+                if (!showResidentialFields) {
+                    field.querySelector('input').value = '';
+                }
+            });
+
+            const showBuildingSize = ['house', 'apartment', 'commercial'].includes(category);
+            buildingSizeField.classList.toggle('hidden', !showBuildingSize);
+            if (!showBuildingSize) {
+                buildingSizeField.querySelector('input[name="building_size"]').value = '';
+            }
+
+            const showLandSize = category !== 'commercial';
+            landSizeField.classList.toggle('hidden', !showLandSize);
+            if (!showLandSize) {
+                landSizeField.querySelector('input[name="land_size"]').value = '';
+            }
+        };
+
+        categorySelect.addEventListener('change', updateCategoryFields);
+        updateCategoryFields();
+    }
+
     const provinceSelect = document.getElementById('province_id');
     const districtSelect = document.getElementById('district_id');
     if (provinceSelect && districtSelect) {

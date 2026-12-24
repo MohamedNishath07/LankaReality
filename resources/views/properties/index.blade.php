@@ -8,14 +8,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-10">
             <div>
-                <h1 class="text-3xl font-bold text-[#142B45] mb-2">Properties</h1>
+                <h1 class="text-3xl font-bold text-primary mb-2">Properties</h1>
                 <p class="text-[#182230]/70">
                     {{ $properties->total() }} property{{ $properties->total() != 1 ? 'ies' : '' }} found
                 </p>
             </div>
             <div class="flex items-center gap-2">
                 <span class="text-[#182230]/70 text-sm">Sort:</span>
-                <select class="bg-white border border-[#EEF2F6] px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-[#159B78] outline-none" onchange="this.form.submit()">
+                <select class="bg-white border border-[#EEF2F6] px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-secondary outline-none" onchange="this.form.submit()">
                     <option value="latest" {{ request('sort') ?? 'latest' === 'latest' ? 'selected' : '' }}>Latest</option>
                     <option value="oldest" {{ request('sort') === 'oldest' ? 'selected' : '' }}>Oldest</option>
                     <option value="price_low" {{ request('sort') === 'price_low' ? 'selected' : '' }}>Price: Low to High</option>

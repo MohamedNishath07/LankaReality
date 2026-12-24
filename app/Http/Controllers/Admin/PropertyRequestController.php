@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\PropertyRequestUpdateRequest;
 use App\Models\Property;
 use App\Models\PropertyImage;
 use App\Models\PropertyRequest;
+use App\Support\AdminNotifier;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -60,7 +61,7 @@ class PropertyRequestController extends Controller
             return redirect()->route('admin.property-requests.index')->with('error', 'This request has already been approved.');
         }
 
-        DB::transaction(function () use ($propertyRequest) {
+        $property = DB::transaction(function () use ($propertyRequest) {
             $property = Property::create([
                 'user_id' => auth()->id(),
                 'title' => $propertyRequest->property_title,
@@ -108,7 +109,16 @@ class PropertyRequestController extends Controller
                 'approved_property_id' => $property->id,
                 'approved_at' => now(),
             ]);
+
+            return $property;
         });
+
+        AdminNotifier::notifyAdmins(
+            'property_change',
+            'Property created',
+            '"' . $property->title . '" was published from an approved submission.',
+            route('admin.properties.show', $property)
+        );
 
         return redirect()->route('admin.property-requests.index')->with('success', 'Request approved and property published.');
     }

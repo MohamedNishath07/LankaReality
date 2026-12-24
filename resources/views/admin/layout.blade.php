@@ -48,11 +48,6 @@
                 <span>Property Requests</span>
             </a>
 
-            <a href="{{ route('admin.properties.create') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#EEF2F6] hover:bg-[#1e3a5f] hover:text-white transition font-medium">
-                <i data-lucide="plus" class="w-5 h-5 flex-shrink-0"></i>
-                <span>Add Property</span>
-            </a>
-
             <a href="{{ route('admin.advertisements.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#EEF2F6] hover:bg-[#1e3a5f] hover:text-white transition font-medium {{ request()->routeIs('admin.advertisements.*') ? 'bg-[#1e3a5f] text-white' : '' }}">
                 <i data-lucide="image" class="w-5 h-5 flex-shrink-0"></i>
                 <span>Advertisements</span>

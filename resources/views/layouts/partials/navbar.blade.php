@@ -5,21 +5,21 @@
                 @if (!empty($settings['logo']))
                     <img src="{{ asset('storage/' . $settings['logo']) }}" alt="Logo" class="h-10 w-auto">
                 @else
-                    <div class="h-10 w-10 bg-[#142B45] rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                    <div class="h-10 w-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">
                         {{ strtoupper(substr($settings['website_name'] ?? 'LR', 0, 2)) }}
                     </div>
                 @endif
-                <span class="font-bold text-xl text-[#142B45] tracking-tight">
+                <span class="font-bold text-xl text-primary tracking-tight">
                     {{ $settings['website_name'] ?? 'LankaRealty' }}
                 </span>
             </div>
 
             <div class="hidden md:flex items-center gap-8">
-                <a href="{{ route('home') }}" class="text-[#182230] font-medium hover:text-[#159B78] transition">Home</a>
-                <a href="{{ route('properties.index') }}" class="text-[#182230] font-medium hover:text-[#159B78] transition">Properties</a>
-                <a href="{{ route('pages.about') }}" class="text-[#182230] font-medium hover:text-[#159B78] transition">About</a>
-                <a href="{{ route('pages.contact') }}" class="text-[#182230] font-medium hover:text-[#159B78] transition">Contact</a>
-                <a href="{{ route('property-requests.create') }}" class="bg-[#142B45] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#0e2034] transition">Add Property</a>
+                <a href="{{ route('home') }}" class="text-[#182230] font-medium hover:text-secondary transition">Home</a>
+                <a href="{{ route('properties.index') }}" class="text-[#182230] font-medium hover:text-secondary transition">Properties</a>
+                <a href="{{ route('pages.about') }}" class="text-[#182230] font-medium hover:text-secondary transition">About</a>
+                <a href="{{ route('pages.contact') }}" class="text-[#182230] font-medium hover:text-secondary transition">Contact</a>
+                <a href="{{ route('property-requests.create') }}" class="bg-primary text-white px-5 py-2 rounded-lg font-medium hover:bg-primary-dark transition">Add Property</a>
             </div>
 
             <div class="md:hidden flex items-center gap-2">
@@ -36,7 +36,7 @@
         <a href="{{ route('properties.index') }}" class="block px-4 py-2 text-[#182230] hover:bg-[#EEF2F6] rounded">Properties</a>
         <a href="{{ route('pages.about') }}" class="block px-4 py-2 text-[#182230] hover:bg-[#EEF2F6] rounded">About</a>
         <a href="{{ route('pages.contact') }}" class="block px-4 py-2 text-[#182230] hover:bg-[#EEF2F6] rounded">Contact</a>
-        <a href="{{ route('property-requests.create') }}" class="block px-4 py-2 bg-[#142B45] text-white text-center rounded font-medium">Add Property</a>
+        <a href="{{ route('property-requests.create') }}" class="block px-4 py-2 bg-primary text-white text-center rounded font-medium">Add Property</a>
     </div>
 </nav>
 

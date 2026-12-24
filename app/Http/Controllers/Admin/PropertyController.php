@@ -10,6 +10,7 @@ use App\Models\PropertyImage;
 use App\Models\PropertyFeature;
 use App\Models\Province;
 use App\Models\District;
+use App\Support\AdminNotifier;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 
@@ -73,6 +74,12 @@ class PropertyController extends Controller
             $property->featuresList()->sync($request->features);
         }
 
+        $this->notifyPropertyChange(
+            $property,
+            'Property created',
+            '"' . $property->title . '" was added to the listings.'
+        );
+
         return redirect()->route('admin.properties.index')->with('success', 'Property created successfully.');
     }
 
@@ -122,11 +129,19 @@ class PropertyController extends Controller
 
         $property->featuresList()->sync($request->features ?? []);
 
+        $this->notifyPropertyChange(
+            $property,
+            'Property updated',
+            '"' . $property->title . '" details were updated.'
+        );
+
         return redirect()->route('admin.properties.index')->with('success', 'Property updated successfully.');
     }
 
     public function destroy(Property $property)
     {
+        $propertyTitle = $property->title;
+
         if ($property->main_image) {
             Storage::disk('public')->delete($property->main_image);
         }
@@ -135,12 +150,20 @@ class PropertyController extends Controller
         }
         $property->delete();
 
+        AdminNotifier::notifyAdmins(
+            'property_change',
+            'Property deleted',
+            '"' . $propertyTitle . '" was removed from the listings.',
+            route('admin.properties.index')
+        );
+
         return redirect()->route('admin.properties.index')->with('success', 'Property deleted successfully.');
     }
 
     public function publish(Property $property)
     {
         $property->update(['status' => 'published', 'published_at' => now()]);
+        $this->notifyPropertyChange($property, 'Property status changed', '"' . $property->title . '" is now published.');
 
         return back()->with('success', 'Property published.');
     }
@@ -148,6 +171,7 @@ class PropertyController extends Controller
     public function unpublish(Property $property)
     {
         $property->update(['status' => 'draft', 'published_at' => null]);
+        $this->notifyPropertyChange($property, 'Property status changed', '"' . $property->title . '" was moved to draft.');
 
         return back()->with('success', 'Property unpublished.');
     }
@@ -155,6 +179,11 @@ class PropertyController extends Controller
     public function toggleFeatured(Property $property)
     {
         $property->update(['is_featured' => ! $property->is_featured]);
+        $this->notifyPropertyChange(
+            $property,
+            'Featured status changed',
+            '"' . $property->title . '" ' . ($property->is_featured ? 'was featured.' : 'is no longer featured.')
+        );
 
         return back()->with('success', 'Featured status updated.');
     }
@@ -162,6 +191,7 @@ class PropertyController extends Controller
     public function markSold(Property $property)
     {
         $property->update(['status' => 'sold']);
+        $this->notifyPropertyChange($property, 'Property status changed', '"' . $property->title . '" was marked as sold.');
 
         return back()->with('success', 'Property marked as sold.');
     }
@@ -169,8 +199,19 @@ class PropertyController extends Controller
     public function markRented(Property $property)
     {
         $property->update(['status' => 'rented']);
+        $this->notifyPropertyChange($property, 'Property status changed', '"' . $property->title . '" was marked as rented.');
 
         return back()->with('success', 'Property marked as rented.');
+    }
+
+    private function notifyPropertyChange(Property $property, string $title, string $message): void
+    {
+        AdminNotifier::notifyAdmins(
+            'property_change',
+            $title,
+            $message,
+            route('admin.properties.show', $property)
+        );
     }
 
     public function destroyImage(PropertyImage $image)

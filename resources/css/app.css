@@ -10,6 +10,13 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+@theme inline {
+    --color-primary: var(--site-primary);
+    --color-primary-dark: color-mix(in srgb, var(--site-primary) 80%, black);
+    --color-secondary: var(--site-secondary);
+    --color-secondary-dark: color-mix(in srgb, var(--site-secondary) 80%, black);
+}
+
 .admin-sidebar-nav {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -17,4 +24,9 @@
 
 .admin-sidebar-nav::-webkit-scrollbar {
     display: none;
+}
+
+.color-palette-swatch[aria-pressed="true"] {
+    outline: 2px solid #142B45;
+    outline-offset: 3px;
 }

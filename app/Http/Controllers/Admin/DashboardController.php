@@ -25,7 +25,15 @@ class DashboardController extends Controller
 
         $recentSubmissions = PropertyRequest::latest()->take(5)->get();
         $recentInquiries = Inquiry::with('property')->latest()->take(5)->get();
+        $notifications = auth()->user()->notifications()->latest()->get();
+        $unreadNotificationsCount = auth()->user()->unreadNotifications()->count();
 
-        return view('admin.dashboard', compact('stats', 'recentSubmissions', 'recentInquiries'));
+        return view('admin.dashboard', compact(
+            'stats',
+            'recentSubmissions',
+            'recentInquiries',
+            'notifications',
+            'unreadNotificationsCount'
+        ));
     }
 }

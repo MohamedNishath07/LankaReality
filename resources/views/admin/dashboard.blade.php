@@ -6,13 +6,90 @@
         <h1 class="text-2xl lg:text-3xl font-bold text-[#142B45]">Dashboard</h1>
         <p class="text-[#182230]/60">Welcome back, {{ auth()->user()->name }}.</p>
     </div>
-    <div class="flex gap-3">
-        <a href="{{ route('admin.properties.create') }}" class="bg-[#159B78] text-white px-5 py-2.5 rounded-xl font-medium hover:bg-[#107a5f] transition flex items-center gap-2">
-            <i-data-lucide="plus" class="w-4 h-4"></i-data-lucide>
+    <div class="flex items-center gap-3">
+        <div id="admin-notifications" class="relative">
+            <button type="button" id="admin-notifications-toggle" aria-controls="admin-notifications-panel" aria-expanded="false" aria-label="Notifications"
+                class="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[#EEF2F6] bg-white text-[#142B45] shadow-sm transition hover:bg-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#159B78]">
+                <i data-lucide="bell" class="h-5 w-5"></i>
+                @if($unreadNotificationsCount > 0)
+                    <span class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+                        {{ $unreadNotificationsCount > 99 ? '99+' : $unreadNotificationsCount }}
+                    </span>
+                @endif
+            </button>
+
+            <div id="admin-notifications-panel" class="absolute right-0 top-full z-30 mt-3 hidden w-80 max-w-[calc(100vw_-_2rem)] overflow-hidden rounded-2xl border border-[#EEF2F6] bg-white shadow-xl">
+                <div class="border-b border-[#EEF2F6] px-4 py-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-semibold text-[#142B45]">Notifications</h2>
+                        @if($unreadNotificationsCount > 0)
+                            <span class="text-xs font-medium text-[#182230]/50">{{ $unreadNotificationsCount }} unread</span>
+                        @endif
+                    </div>
+                    <p class="mt-1 text-xs text-[#182230]/50">Select one to open it and mark it as viewed.</p>
+                </div>
+
+                <div class="max-h-96 overflow-y-auto">
+                    @forelse($notifications as $notification)
+                        <form method="POST" action="{{ route('admin.notifications.open', $notification->id) }}">
+                            @csrf
+                            <button type="submit" class="flex w-full items-start gap-3 border-b border-[#EEF2F6] px-4 py-3 text-left transition last:border-b-0 hover:bg-[#F8FAFC] {{ $notification->read_at ? 'bg-white' : 'bg-[#F8FAFC]' }}">
+                                <span class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full {{ $notification->read_at ? 'bg-green-50 text-green-600' : 'bg-[#159B78]/10 text-[#159B78]' }}">
+                                    @if($notification->read_at)
+                                        <i data-lucide="check" class="h-4 w-4" aria-label="Viewed"></i>
+                                    @else
+                                        <i data-lucide="{{ $notification->data['event'] === 'inquiry' ? 'message-circle' : ($notification->data['event'] === 'property_request' ? 'file-plus-2' : 'building') }}" class="h-4 w-4"></i>
+                                    @endif
+                                </span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block text-sm font-semibold text-[#142B45]">{{ $notification->data['title'] }}</span>
+                                    <span class="mt-0.5 block text-xs leading-relaxed text-[#182230]/70">{{ $notification->data['message'] }}</span>
+                                    <span class="mt-1.5 block text-[11px] text-[#182230]/45">{{ $notification->created_at->diffForHumans() }}</span>
+                                </span>
+                            </button>
+                        </form>
+                    @empty
+                        <p class="px-4 py-8 text-center text-sm text-[#182230]/50">No notifications yet.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+
+        <a href="{{ route('admin.properties.create') }}" class="bg-[#159B78] text-white px-5 py-2.5 rounded-xl font-medium hover:bg-[#107a5f] transition flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="plus" class="w-4 h-4 flex-shrink-0"></i>
             Add Property
         </a>
     </div>
 </div>
+
+<script>
+    const notificationsWrapper = document.getElementById('admin-notifications');
+    const notificationsToggle = document.getElementById('admin-notifications-toggle');
+    const notificationsPanel = document.getElementById('admin-notifications-panel');
+
+    const closeNotifications = () => {
+        notificationsPanel.classList.add('hidden');
+        notificationsToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    notificationsToggle.addEventListener('click', () => {
+        const isOpen = notificationsToggle.getAttribute('aria-expanded') === 'true';
+        notificationsPanel.classList.toggle('hidden', isOpen);
+        notificationsToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!notificationsWrapper.contains(event.target)) {
+            closeNotifications();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeNotifications();
+        }
+    });
+</script>
 
 <!-- Statistics Cards -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">

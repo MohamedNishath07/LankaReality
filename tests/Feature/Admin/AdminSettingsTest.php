@@ -22,11 +22,18 @@ class AdminSettingsTest extends TestCase
             'value' => 'Test Site',
             'group' => 'general',
         ]);
+        WebsiteSetting::factory()->create([
+            'key' => 'primary_color',
+            'value' => '#142B45',
+            'group' => 'colors',
+        ]);
 
         $response = $this->get('/admin/settings');
 
         $response->assertStatus(200);
         $response->assertViewIs('admin.settings.index');
+        $response->assertSee('Choose a preset');
+        $response->assertSee('Save Changes');
     }
 
     public function test_admin_can_update_settings(): void
@@ -52,6 +59,40 @@ class AdminSettingsTest extends TestCase
             'key' => 'website_name',
             'value' => 'New Name',
         ]);
+    }
+
+    public function test_admin_can_save_brand_colors_and_default_social_links(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($user);
+
+        foreach ([
+            'primary_color' => ['#142B45', 'colors'],
+            'secondary_color' => ['#159B78', 'colors'],
+            'facebook_link' => ['#', 'social'],
+            'twitter_link' => ['#', 'social'],
+            'instagram_link' => ['#', 'social'],
+            'linkedin_link' => ['#', 'social'],
+        ] as $key => [$value, $group]) {
+            WebsiteSetting::factory()->create(compact('key', 'value', 'group'));
+        }
+
+        $response = $this->put('/admin/settings', [
+            'primary_color' => '#2563EB',
+            'secondary_color' => '#16A34A',
+            'facebook_link' => '#',
+            'twitter_link' => '#',
+            'instagram_link' => '#',
+            'linkedin_link' => '#',
+        ]);
+
+        $response->assertRedirect('/admin/settings');
+        $response->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('website_settings', ['key' => 'primary_color', 'value' => '#2563EB']);
+        $this->assertDatabaseHas('website_settings', ['key' => 'secondary_color', 'value' => '#16A34A']);
+
+        $this->get(route('pages.about'))
+            ->assertSee('style="--site-primary: #2563EB; --site-secondary: #16A34A"', false);
     }
 
     public function test_unauthenticated_user_cannot_access_settings(): void

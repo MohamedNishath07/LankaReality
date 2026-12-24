@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Inquiry;
 use App\Models\Property;
+use App\Support\AdminNotifier;
 use Illuminate\Http\Request;
 
 class InquiryController extends Controller
@@ -18,7 +19,14 @@ class InquiryController extends Controller
             'message' => ['required', 'string', 'max:1000'],
         ]);
 
-        $property->inquiries()->create($validated);
+        $inquiry = $property->inquiries()->create($validated);
+
+        AdminNotifier::notifyAdmins(
+            'inquiry',
+            'New customer inquiry',
+            $inquiry->customer_name . ' sent an inquiry about ' . $property->title . '.',
+            route('admin.inquiries.show', $inquiry)
+        );
 
         return back()->with('success', 'Your inquiry has been sent successfully.');
     }

@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\PropertyRequest;
 use App\Models\Province;
 use App\Models\District;
+use App\Support\AdminNotifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -48,10 +50,10 @@ class PropertyRequestController extends Controller
 
         $referenceNumber = null;
 
-        DB::transaction(function () use ($validated, $request, &$referenceNumber) {
+        $propertyRequest = DB::transaction(function () use ($validated, $request, &$referenceNumber) {
             $referenceNumber = 'RQ-' . strtoupper(Str::random(8));
 
-            $requestData = array_except($validated, ['main_image', 'additional_images', 'terms']);
+            $requestData = Arr::except($validated, ['main_image', 'additional_images', 'terms']);
 
             $requestData['reference_number'] = $referenceNumber;
 
@@ -77,7 +79,16 @@ class PropertyRequestController extends Controller
                     ]);
                 }
             }
+
+            return $propertyRequest;
         });
+
+        AdminNotifier::notifyAdmins(
+            'property_request',
+            'New property submission',
+            $propertyRequest->seller_name . ' submitted "' . $propertyRequest->property_title . '".',
+            route('admin.property-requests.show', $propertyRequest)
+        );
 
         return redirect()
             ->route('home')
