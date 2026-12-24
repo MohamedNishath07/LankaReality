@@ -5,7 +5,7 @@
 @section('content')
 <h1 class="text-2xl font-bold text-[#142B45] mb-6">Customer Messages</h1>
 
-<div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-hidden">
+<div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-x-auto">
     <table class="w-full text-sm">
         <thead class="bg-[#F8FAFC] text-[#182230]/60 text-xs uppercase">
             <tr>

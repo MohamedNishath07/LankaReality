@@ -12,6 +12,7 @@ class WebsiteSetting extends Model
 
     protected $fillable = [
         'key',
+        'group',
         'value',
     ];
 

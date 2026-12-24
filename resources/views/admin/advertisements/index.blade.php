@@ -8,7 +8,7 @@
     <a href="{{ route('admin.advertisements.create') }}" class="bg-[#142B45] text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-[#0e2034] transition text-center">+ Add Advertisement</a>
 </div>
 
-<div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-hidden">
+<div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-x-auto">
     <table class="w-full text-sm">
         <thead class="bg-[#F8FAFC] text-[#182230]/60 text-xs uppercase">
             <tr>

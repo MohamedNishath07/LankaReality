@@ -25,7 +25,7 @@
     <button type="submit" class="bg-[#159B78] text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-[#128a6a] transition">Filter</button>
 </form>
 
-<div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-hidden">
+<div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-x-auto">
     <table class="w-full text-sm">
         <thead class="bg-[#F8FAFC] text-[#182230]/60 text-xs uppercase">
             <tr>
