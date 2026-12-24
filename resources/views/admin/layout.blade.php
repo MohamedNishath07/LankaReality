@@ -12,7 +12,7 @@
         .sidebar-open { transform: translateX(0); }
     </style>
 </head>
-<body class="bg-[#EEF2F6] text-[#182230] antialiased overflow-x-hidden">
+<body class="bg-[#EEF2F6] text-[#182230] antialiased overflow-x-hidden flex">
 
     <!-- Mobile overlay -->
     <div x-data="{ sidebarOpen: false }" x-on:click.window="sidebarOpen = false" x-cloak>
@@ -24,7 +24,8 @@
     </div>
 
     <!-- Sidebar -->
-    <aside :class="['fixed inset-y-0 left-0 z-50 w-64 bg-[#142B45] text-white transition-transform duration-300 lg:shadow-lg border-r border-[#1e3a5f]', 'sidebar-open' ? 'translate-x-0' : '-translate-x-full lg:translate-x-0']" x-data="{ sidebarOpen: false }">
+    <div class="flex-shrink-0">
+    <aside :class="['lg:static fixed inset-y-0 left-0 z-50 w-64 bg-[#142B45] text-white transition-transform duration-300 lg:shadow-lg border-r border-[#1e3a5f]', 'sidebar-open' ? 'translate-x-0' : '-translate-x-full lg:translate-x-0']" x-data="{ sidebarOpen: false }">
         <div class="flex items-center justify-between h-16 px-6 border-b border-[#1e3a5f]">
             <div class="flex items-center gap-2">
                 <div class="h-8 w-8 bg-[#159B78] rounded-lg flex items-center justify-center text-white font-bold text-lg">
@@ -99,6 +100,7 @@
             </form>
         </nav>
     </aside>
+    </div>
 
     <!-- Mobile menu button -->
     <div class="lg:hidden fixed top-0 left-0 z-60 p-4">
@@ -108,7 +110,7 @@
     </div>
 
     <!-- Main Content -->
-    <main class="lg:pl-64 p-4 lg:p-6 min-h-screen">
+    <main class="flex-1 p-4 lg:p-6 min-h-screen">
         @include('admin.partials.flash')
 
         <div class="max-w-7xl mx-auto">
