@@ -7,9 +7,9 @@
     <h1 class="text-xl lg:text-2xl font-bold text-[#142B45] mb-6">Inquiry Detail</h1>
 
     <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-4 lg:p-6 space-y-4">
-        <div class="flex flex-wrap gap-2"><span class="text-[#182230]/50">Name:</span> <strong class="break-all">{{ $inquiry->name }}</strong></div>
-        <div class="flex flex-wrap gap-2"><span class="text-[#182230]/50">Email:</span> <strong class="break-all">{{ $inquiry->email }}</strong></div>
-        <div class="flex flex-wrap gap-2"><span class="text-[#182230]/50">Phone:</span> <strong>{{ $inquiry->phone ?? '-' }}</strong></div>
+        <div class="flex flex-wrap gap-2"><span class="text-[#182230]/50">Name:</span> <strong class="break-all">{{ $inquiry->customer_name }}</strong></div>
+        <div class="flex flex-wrap gap-2"><span class="text-[#182230]/50">Email:</span> <strong class="break-all">{{ $inquiry->customer_email }}</strong></div>
+        <div class="flex flex-wrap gap-2"><span class="text-[#182230]/50">Phone:</span> <strong>{{ $inquiry->customer_phone ?? '-' }}</strong></div>
         <div class="flex flex-wrap gap-2"><span class="text-[#182230]/50">Property:</span> <strong>{{ $inquiry->property?->title ?? 'General inquiry' }}</strong></div>
         <div class="flex flex-wrap gap-2"><span class="text-[#182230]/50">Date:</span> <strong>{{ $inquiry->created_at->format('M d, Y H:i') }}</strong></div>
         <div>

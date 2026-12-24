@@ -21,6 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::share('settings', WebsiteSetting::allSettings());
+        View::composer('*', function ($view) {
+            try {
+                $view->with('siteSettings', WebsiteSetting::allSettings());
+            } catch (\Exception $e) {
+                $view->with('settings', []);
+            }
+        });
     }
 }

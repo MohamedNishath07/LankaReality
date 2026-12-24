@@ -23,7 +23,7 @@ class InquiryController extends Controller
 
     public function show(Inquiry $inquiry)
     {
-        $inquiry->update(['status' => 'read']);
+        $inquiry->update(['is_read' => true]);
 
         return view('admin.inquiries.show', compact('inquiry'));
     }

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\HomepageRequest;
 use App\Models\HomepageSection;
-use Illuminate\Http\Request;
 
 class HomepageController extends Controller
 {
@@ -15,7 +15,7 @@ class HomepageController extends Controller
         return view('admin.homepage.index', compact('sections'));
     }
 
-    public function update(Request $request)
+    public function update(HomepageRequest $request)
     {
         foreach ($request->input('sections', []) as $id => $data) {
             $section = HomepageSection::find($id);

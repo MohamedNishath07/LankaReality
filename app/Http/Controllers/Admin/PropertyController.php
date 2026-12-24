@@ -4,29 +4,29 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PropertyRequest;
+use App\Http\Requests\Admin\PropertyUpdateRequest;
 use App\Models\Property;
 use App\Models\PropertyImage;
 use App\Models\PropertyFeature;
 use App\Models\Province;
 use App\Models\District;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 
 class PropertyController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
         $query = Property::with(['province', 'district', 'images'])->latest();
 
-        if ($request->filled('search')) {
-            $query->where('title', 'like', '%' . $request->search . '%');
+        if (request()->filled('search')) {
+            $query->where('title', 'like', '%' . request()->search . '%');
         }
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        if (request()->filled('status')) {
+            $query->where('status', request()->status);
         }
-        if ($request->filled('category')) {
-            $query->where('category', $request->category);
+        if (request()->filled('category')) {
+            $query->where('category', request()->category);
         }
 
         $properties = $query->paginate(15)->withQueryString();
@@ -49,6 +49,7 @@ class PropertyController extends Controller
         $data['reference_number'] = 'PR-' . strtoupper(Str::random(8));
         $data['user_id'] = auth()->id();
         $data['is_featured'] = $request->boolean('is_featured');
+        $data['purpose'] = $request->listing_type;
 
         $property = Property::create($data);
 
@@ -69,7 +70,7 @@ class PropertyController extends Controller
         }
 
         if ($request->filled('features')) {
-            $property->features()->sync($request->features);
+            $property->featuresList()->sync($request->features);
         }
 
         return redirect()->route('admin.properties.index')->with('success', 'Property created successfully.');
@@ -92,10 +93,11 @@ class PropertyController extends Controller
         return view('admin.properties.edit', compact('property', 'provinces', 'features', 'districts'));
     }
 
-    public function update(PropertyRequest $request, Property $property)
+    public function update(PropertyUpdateRequest $request, Property $property)
     {
         $data = $request->validated();
         $data['is_featured'] = $request->boolean('is_featured');
+        $data['purpose'] = $request->listing_type;
 
         $property->update($data);
 
@@ -118,7 +120,7 @@ class PropertyController extends Controller
             }
         }
 
-        $property->features()->sync($request->features ?? []);
+        $property->featuresList()->sync($request->features ?? []);
 
         return redirect()->route('admin.properties.index')->with('success', 'Property updated successfully.');
     }

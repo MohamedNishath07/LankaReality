@@ -35,7 +35,7 @@ class LoginController extends Controller
             return redirect()->intended(route('admin.dashboard'))->with('success', 'Welcome back.');
         }
 
-        return back()->withErrors(['email' => 'The provided credentials do not match our records.'])->onlyInput('email');
+        return redirect()->route('admin.login')->withErrors(['email' => 'The provided credentials do not match our records.'])->onlyInput('email');
     }
 
     public function logout(Request $request)

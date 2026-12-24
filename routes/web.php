@@ -15,7 +15,9 @@ use App\Http\Controllers\Admin\AdvertisementController;
 use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
+use App\Http\Controllers\Admin\ProfileController;
 
+// Public routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
@@ -27,10 +29,11 @@ Route::post('/add-property', [PropertyRequestController::class, 'store'])->name(
 Route::post('/property/{property}/inquiry', [InquiryController::class, 'store'])->name('inquiries.store');
 
 Route::get('/about', [PageController::class, 'about'])->name('pages.about');
+Route::get('/contact', [PageController::class, 'contact'])->name('pages.contact');
+
 Route::get('/api/districts/{province}', function ($provinceId) {
     return \App\Models\District::where('province_id', $provinceId)->orderBy('name')->get(['id', 'name']);
 });
-Route::get('/contact', [PageController::class, 'contact'])->name('pages.contact');
 
 Route::get('/sitemap.xml', function () {
     $properties = \App\Models\Property::where('status', 'published')->get();
@@ -43,14 +46,16 @@ Route::get('/robots.txt', function () {
 
 // Admin routes
 Route::prefix('admin')->name('admin.')->group(function () {
+    // Auth routes (no middleware)
     Route::get('/login', [LoginController::class, 'show'])->name('login');
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.post');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
+    // Protected routes
     Route::middleware('admin')->group(function () {
         Route::get('/dashboard', [DashboardController::class, '__invoke'])->name('dashboard');
 
-        // Property Management (Phase 4)
+        // Property Management
         Route::resource('properties', AdminPropertyController::class);
         Route::post('/properties/{property}/publish', [AdminPropertyController::class, 'publish'])->name('properties.publish');
         Route::post('/properties/{property}/unpublish', [AdminPropertyController::class, 'unpublish'])->name('properties.unpublish');
@@ -59,7 +64,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/properties/{property}/mark-rented', [AdminPropertyController::class, 'markRented'])->name('properties.mark-rented');
         Route::delete('/property-images/{image}', [AdminPropertyController::class, 'destroyImage'])->name('property-images.destroy');
 
-        // Property Requests (Phase 5)
+        // Property Requests (Submission Approval)
         Route::get('/property-requests', [AdminPropertyRequestController::class, 'index'])->name('property-requests.index');
         Route::get('/property-requests/{propertyRequest}', [AdminPropertyRequestController::class, 'show'])->name('property-requests.show');
         Route::get('/property-requests/{propertyRequest}/edit', [AdminPropertyRequestController::class, 'edit'])->name('property-requests.edit');
@@ -68,24 +73,24 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/property-requests/{propertyRequest}/reject', [AdminPropertyRequestController::class, 'reject'])->name('property-requests.reject');
         Route::delete('/property-requests/{propertyRequest}', [AdminPropertyRequestController::class, 'destroy'])->name('property-requests.destroy');
 
-        // Advertisements (Phase 6)
+        // Advertisements
         Route::resource('advertisements', AdvertisementController::class);
         Route::post('/advertisements/{advertisement}/toggle', [AdvertisementController::class, 'toggle'])->name('advertisements.toggle');
 
-        // Homepage Management (Phase 6)
+        // Homepage Management
         Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage.index');
         Route::put('/homepage', [HomepageController::class, 'update'])->name('homepage.update');
 
-        // Website Settings (Phase 6)
+        // Website Settings
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 
-        // Customer Messages (Phase 8)
+        // Customer Messages (Inquiries)
         Route::get('/inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');
         Route::get('/inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->name('inquiries.show');
         Route::delete('/inquiries/{inquiry}', [AdminInquiryController::class, 'destroy'])->name('inquiries.destroy');
 
-        // Location Management (Phase 7)
+        // Location Management
         Route::get('/locations', [LocationController::class, 'index'])->name('locations.index');
         Route::post('/locations/provinces', [LocationController::class, 'storeProvince'])->name('locations.provinces.store');
         Route::post('/locations/districts', [LocationController::class, 'storeDistrict'])->name('locations.districts.store');
@@ -95,6 +100,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/locations/cities/{city}', [LocationController::class, 'destroyCity'])->name('locations.cities.destroy');
 
         // Admin Profile
-        Route::get('/profile', function () { return view('admin.stub', ['section' => 'Admin Profile']); })->name('profile');
+        Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     });
 });

@@ -3,20 +3,24 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SettingRequest;
 use App\Models\WebsiteSetting;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class SettingController extends Controller
 {
     public function index()
     {
-        $settings = WebsiteSetting::orderBy('group')->orderBy('key')->get()->groupBy('group');
+$grouped = [];
+        foreach (WebsiteSetting::orderBy('group')->orderBy('key')->get() as $setting) {
+            $grouped[$setting->group][] = $setting;
+        }
+        $settings = collect($grouped)->map(fn ($items) => collect($items));
 
         return view('admin.settings.index', compact('settings'));
     }
 
-    public function update(Request $request)
+    public function update(SettingRequest $request)
     {
         foreach ($request->except('_token', '_method') as $key => $value) {
             $setting = WebsiteSetting::where('key', $key)->first();

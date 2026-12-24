@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\AdvertisementRequest;
 use App\Models\Advertisement;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class AdvertisementController extends Controller
@@ -21,18 +21,9 @@ class AdvertisementController extends Controller
         return view('admin.advertisements.create');
     }
 
-    public function store(Request $request)
+    public function store(AdvertisementRequest $request)
     {
-        $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'button_text' => ['nullable', 'string', 'max:100'],
-            'link' => ['nullable', 'url'],
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
-            'sort_order' => ['nullable', 'integer'],
-            'is_active' => ['boolean'],
-            'duration' => ['nullable', 'integer', 'min:1'],
-        ]);
+        $data = $request->validated();
 
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('advertisements', 'public');
@@ -52,18 +43,9 @@ class AdvertisementController extends Controller
         return view('admin.advertisements.edit', compact('advertisement'));
     }
 
-    public function update(Request $request, Advertisement $advertisement)
+    public function update(AdvertisementRequest $request, Advertisement $advertisement)
     {
-        $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'button_text' => ['nullable', 'string', 'max:100'],
-            'link' => ['nullable', 'url'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
-            'sort_order' => ['nullable', 'integer'],
-            'is_active' => ['boolean'],
-            'duration' => ['nullable', 'integer', 'min:1'],
-        ]);
+        $data = $request->validated();
 
         if ($request->hasFile('image')) {
             if ($advertisement->image_path) {
@@ -95,6 +77,6 @@ class AdvertisementController extends Controller
     {
         $advertisement->update(['is_active' => ! $advertisement->is_active]);
 
-        return back()->with('success', 'Status updated.');
+        return redirect()->route('admin.advertisements.index')->with('success', 'Status updated.');
     }
 }

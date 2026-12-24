@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\LocationRequest;
 use App\Models\Province;
 use App\Models\District;
 use App\Models\City;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class LocationController extends Controller
 {
@@ -17,41 +18,38 @@ class LocationController extends Controller
         return view('admin.locations.index', compact('provinces'));
     }
 
-    public function storeProvince(Request $request)
+    public function storeProvince(LocationRequest $request)
     {
-        $data = $request->validate(['name' => 'required|string|max:255|unique:provinces,name']);
-        Province::create($data);
+        Province::create($request->validated());
 
-        return back()->with('success', 'Province added.');
+        return redirect()->route('admin.locations.index')->with('success', 'Province added.');
     }
 
-    public function storeDistrict(Request $request)
+    public function storeDistrict(LocationRequest $request)
     {
-        $data = $request->validate([
-            'province_id' => 'required|exists:provinces,id',
-            'name' => 'required|string|max:255',
-        ]);
+        $request->validate(['province_id' => 'required|exists:provinces,id']);
+        $data = array_merge($request->validated(), $request->only('province_id'));
+
         District::create($data);
 
-        return back()->with('success', 'District added.');
+        return redirect()->route('admin.locations.index')->with('success', 'District added.');
     }
 
-    public function storeCity(Request $request)
+    public function storeCity(LocationRequest $request)
     {
-        $data = $request->validate([
-            'district_id' => 'required|exists:districts,id',
-            'name' => 'required|string|max:255',
-        ]);
+        $request->validate(['district_id' => 'required|exists:districts,id']);
+        $data = array_merge($request->validated(), $request->only('district_id'));
+
         City::create($data);
 
-        return back()->with('success', 'City added.');
+        return redirect()->route('admin.locations.index')->with('success', 'City added.');
     }
 
     public function destroyProvince(Province $province)
     {
         $province->delete();
 
-        return back()->with('success', 'Province deleted.');
+        return redirect()->route('admin.locations.index')->with('success', 'Province deleted.');
     }
 
     public function destroyDistrict(District $district)
