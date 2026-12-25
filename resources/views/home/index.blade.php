@@ -229,25 +229,6 @@
     </div>
 </section>
 
-<!-- Popular Locations -->
-<section class="bg-[#EEF2F6] py-12 lg:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-primary mb-2">Popular Sri Lankan Locations</h2>
-            <p class="text-[#182230]/70">Explore top areas across the island</p>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            @foreach ($provinces->take(5) as $province)
-                <a href="{{ route('properties.index', ['province' => $province->id]) }}" class="group block p-6 bg-white border border-[#EEF2F6] rounded-2xl text-center hover:border-secondary hover:shadow-md transition">
-                    <i-data-lucide="map-pin" class="w-8 h-8 mx-auto mb-3 text-secondary group-hover:text-secondary-dark transition"></i-data-lucide>
-                    <span class="font-semibold text-[#182230]">{{ $province->name }}</span>
-                    <p class="text-xs text-[#182230]/50 mt-1">{{ $province->districts->count() }} districts</p>
-                </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-
 <!-- Why Choose Us -->
 <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

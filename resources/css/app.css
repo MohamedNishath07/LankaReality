@@ -17,6 +17,13 @@
     --color-secondary-dark: color-mix(in srgb, var(--site-secondary) 80%, black);
 }
 
+.public-site {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
 .admin-sidebar-nav {
     scrollbar-width: none;
     -ms-overflow-style: none;

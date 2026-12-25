@@ -4,6 +4,7 @@ namespace Tests\Feature\Admin;
 
 use App\Models\Property;
 use App\Models\District;
+use App\Models\Inquiry;
 use App\Models\Province;
 use App\Models\User;
 use App\Support\AdminNotifier;
@@ -32,6 +33,27 @@ class AdminNotificationsTest extends TestCase
             ->assertSee('admin-notifications-toggle')
             ->assertSee('1 unread')
             ->assertSee('A customer sent an inquiry.');
+    }
+
+    public function test_dashboard_activity_chart_uses_the_selected_period_and_activity_counts(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $property = Property::factory()->create(['created_at' => now()->subDays(2)]);
+        Inquiry::factory()->create([
+            'property_id' => $property->id,
+            'created_at' => now(),
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard', ['period' => 7]))
+            ->assertOk()
+            ->assertViewHas('period', 7)
+            ->assertViewHas('chartData', function ($chartData) {
+                return $chartData->count() === 7
+                    && $chartData->sum('properties') === 1
+                    && $chartData->sum('inquiries') === 1;
+            })
+            ->assertViewHas('chartHasActivity', true);
     }
 
     public function test_opening_a_notification_marks_only_the_current_admins_notification_as_read(): void

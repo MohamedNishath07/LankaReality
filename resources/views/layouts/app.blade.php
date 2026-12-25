@@ -19,9 +19,10 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         [x-cloak] { display: none !important; }
+        .public-site { background-image: url('{{ asset(\App\Support\SiteBackground::forPrimaryColor($primaryColor)) }}'); }
     </style>
 </head>
-<body style="--site-primary: {{ $primaryColor }}; --site-secondary: {{ $secondaryColor }}" class="bg-[#F8FAFC] text-[#182230] antialiased">
+<body style="--site-primary: {{ $primaryColor }}; --site-secondary: {{ $secondaryColor }}" class="public-site bg-[#F8FAFC] text-[#182230] antialiased">
 
     @include('layouts.partials.navbar')
 

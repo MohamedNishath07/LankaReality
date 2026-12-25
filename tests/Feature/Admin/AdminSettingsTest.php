@@ -92,7 +92,28 @@ class AdminSettingsTest extends TestCase
         $this->assertDatabaseHas('website_settings', ['key' => 'secondary_color', 'value' => '#16A34A']);
 
         $this->get(route('pages.about'))
-            ->assertSee('style="--site-primary: #2563EB; --site-secondary: #16A34A"', false);
+            ->assertSee('style="--site-primary: #2563EB; --site-secondary: #16A34A"', false)
+            ->assertSee('images/lankareality-background.svg');
+    }
+
+    public function test_saving_a_green_primary_color_selects_its_matching_public_background(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($user);
+
+        WebsiteSetting::factory()->create([
+            'key' => 'primary_color',
+            'value' => '#142B45',
+            'group' => 'colors',
+        ]);
+
+        $this->put('/admin/settings', ['primary_color' => '#16A34A'])
+            ->assertRedirect('/admin/settings')
+            ->assertSessionHasNoErrors();
+
+        $this->get(route('pages.about'))
+            ->assertOk()
+            ->assertSee('images/lankareality-background-green.svg');
     }
 
     public function test_unauthenticated_user_cannot_access_settings(): void

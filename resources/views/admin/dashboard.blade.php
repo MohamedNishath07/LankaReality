@@ -91,24 +91,114 @@
     });
 </script>
 
-<!-- Statistics Cards -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<!-- Dashboard KPIs -->
+<div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
     @foreach ([
-        ['label' => 'Total Properties', 'value' => $stats['total_properties'], 'icon' => 'building', 'color' => 'bg-blue-50 text-blue-600 border-blue-200'],
-        ['label' => 'Published', 'value' => $stats['published_properties'], 'icon' => 'check-circle', 'color' => 'bg-green-50 text-green-600 border-green-200'],
-        ['label' => 'Pending Requests', 'value' => $stats['pending_requests'], 'icon' => 'clock', 'color' => 'bg-amber-50 text-amber-600 border-amber-200'],
-        ['label' => 'Total Inquiries', 'value' => $stats['total_inquiries'], 'icon' => 'message-circle', 'color' => 'bg-indigo-50 text-indigo-600 border-indigo-200'],
+        ['label' => 'Total Properties', 'value' => $stats['total_properties'], 'detail' => 'Across all listing statuses', 'icon' => 'building-2', 'tone' => 'bg-blue-50 text-blue-700'],
+        ['label' => 'Published Listings', 'value' => $stats['published_properties'], 'detail' => 'Live on your website', 'icon' => 'badge-check', 'tone' => 'bg-emerald-50 text-emerald-700'],
+        ['label' => 'Pending Requests', 'value' => $stats['pending_requests'], 'detail' => 'Waiting for your review', 'icon' => 'clipboard-clock', 'tone' => 'bg-amber-50 text-amber-700'],
+        ['label' => 'Unread Inquiries', 'value' => $stats['unread_inquiries'], 'detail' => number_format($stats['total_inquiries']) . ' total messages received', 'icon' => 'messages-square', 'tone' => 'bg-violet-50 text-violet-700'],
     ] as $stat)
-        <div class="bg-white p-6 rounded-2xl border {{ $stat['color'] }} shadow-sm">
-            <div class="flex justify-between items-start mb-4">
-                <div class="p-2 {{ str_replace('bg-', 'bg-', $stat['color']) }} rounded-lg">
-                    <i-data-lucide="{{ $stat['icon'] }}" class="w-5 h-5"></i-data-lucide>
+        <article class="group rounded-2xl border border-[#E6EBF1] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p class="text-sm font-medium text-[#182230]/60">{{ $stat['label'] }}</p>
+                    <p class="mt-3 text-3xl font-bold tracking-tight text-[#142B45]">{{ number_format($stat['value']) }}</p>
+                    <p class="mt-2 text-xs text-[#182230]/50">{{ $stat['detail'] }}</p>
                 </div>
-                <span class="text-xs font-semibold text-[#182230]/50 uppercase">{{ $stat['label'] }}</span>
+                <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl {{ $stat['tone'] }}">
+                    <i data-lucide="{{ $stat['icon'] }}" class="h-5 w-5"></i>
+                </span>
             </div>
-            <div class="text-3xl font-bold text-[#142B45]">{{ number_format($stat['value']) }}</div>
-        </div>
+        </article>
     @endforeach
+</div>
+
+<!-- Analytics -->
+<div class="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-3">
+    <section class="rounded-2xl border border-[#E6EBF1] bg-white p-5 shadow-sm xl:col-span-2 sm:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+                <h2 class="text-lg font-bold text-[#142B45]">Activity over time</h2>
+                <p class="mt-1 text-sm text-[#182230]/55">New properties and customer inquiries</p>
+            </div>
+            <form method="GET" action="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
+                <label for="activity-period" class="sr-only">Chart date range</label>
+                <select id="activity-period" name="period" class="rounded-lg border border-[#E6EBF1] bg-[#F8FAFC] px-3 py-2 text-sm text-[#182230] focus:ring-2 focus:ring-[#159B78]">
+                    <option value="7" {{ $period === 7 ? 'selected' : '' }}>Last 7 days</option>
+                    <option value="30" {{ $period === 30 ? 'selected' : '' }}>Last 30 days</option>
+                    <option value="90" {{ $period === 90 ? 'selected' : '' }}>Last 90 days</option>
+                </select>
+                <button type="submit" class="rounded-lg bg-[#142B45] px-3 py-2 text-sm font-medium text-white transition hover:bg-[#0e2034]">Apply</button>
+            </form>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#182230]/65">
+            <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#142B45]"></span>Properties</span>
+            <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#159B78]"></span>Inquiries</span>
+        </div>
+
+        <div class="mt-3 w-full">
+            <svg viewBox="0 0 760 230" role="img" aria-label="Daily property and inquiry activity for the last {{ $period }} days" class="h-auto w-full overflow-visible">
+                @foreach($chartAxisTicks as $tick)
+                    <line x1="{{ $chartStartX }}" y1="{{ $tick['y'] }}" x2="{{ $chartEndX }}" y2="{{ $tick['y'] }}" stroke="#E8EDF2" stroke-dasharray="4 5"></line>
+                    <text x="30" y="{{ $tick['y'] + 4 }}" text-anchor="end" fill="#94A3B8" font-size="11">{{ $tick['value'] }}</text>
+                @endforeach
+
+                <polyline points="{{ $propertyPoints }}" fill="none" stroke="#142B45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="{{ $inquiryPoints }}" fill="none" stroke="#159B78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                @foreach($chartData as $point)
+                    <circle cx="{{ $point['x'] }}" cy="{{ $point['properties_y'] }}" r="2.5" fill="#142B45">
+                        <title>{{ $point['label'] }}: {{ $point['properties'] }} properties</title>
+                    </circle>
+                    <circle cx="{{ $point['x'] }}" cy="{{ $point['inquiries_y'] }}" r="2.5" fill="#159B78">
+                        <title>{{ $point['label'] }}: {{ $point['inquiries'] }} inquiries</title>
+                    </circle>
+                @endforeach
+
+                @foreach($chartDateLabels as $dateLabel)
+                    <text x="{{ $dateLabel['x'] }}" y="220" text-anchor="middle" fill="#94A3B8" font-size="11">{{ $dateLabel['label'] }}</text>
+                @endforeach
+            </svg>
+        </div>
+        @unless($chartHasActivity)
+            <p class="mt-1 text-center text-xs text-[#182230]/45">No activity in this date range yet.</p>
+        @endunless
+    </section>
+
+    <section class="rounded-2xl border border-[#E6EBF1] bg-white p-5 shadow-sm sm:p-6">
+        <div>
+            <h2 class="text-lg font-bold text-[#142B45]">Property breakdown</h2>
+            <p class="mt-1 text-sm text-[#182230]/55">Listings by current status</p>
+        </div>
+
+        <div class="mt-6 flex flex-col items-center gap-6 sm:flex-row xl:flex-col 2xl:flex-row">
+            <div class="relative h-40 w-40 flex-shrink-0 rounded-full" style="background: {{ $portfolioBackground }}">
+                <div class="absolute inset-5 flex flex-col items-center justify-center rounded-full bg-white">
+                    <span class="text-2xl font-bold text-[#142B45]">{{ number_format($portfolioTotal) }}</span>
+                    <span class="text-xs text-[#182230]/50">properties</span>
+                </div>
+            </div>
+
+            <div class="w-full space-y-3">
+                @forelse($portfolioLegend as $status)
+                    <div class="flex items-center justify-between gap-3 text-sm">
+                        <span class="flex min-w-0 items-center gap-2 text-[#182230]/70">
+                            <span class="h-2.5 w-2.5 flex-shrink-0 rounded-full" style="background-color: {{ $status['color'] }}"></span>
+                            <span class="truncate">{{ $status['label'] }}</span>
+                        </span>
+                        <span class="flex flex-shrink-0 items-center gap-2 font-semibold text-[#142B45]">
+                            {{ number_format($status['count']) }}
+                            <span class="w-9 text-right text-xs font-normal text-[#182230]/45">{{ $status['percentage'] }}%</span>
+                        </span>
+                    </div>
+                @empty
+                    <p class="text-center text-sm text-[#182230]/50">No properties to show yet.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
