@@ -11,9 +11,9 @@
         [x-cloak] { display: none !important; }
     </style>
 </head>
-<body class="min-h-screen overflow-x-hidden bg-[#EEF2F6] text-[#182230] antialiased
-    lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+<body class="min-h-screen overflow-x-hidden bg-[#EEF2F6] text-[#182230] antialiased @unless (request()->routeIs('admin.login')) lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] @endunless">
 
+@unless (request()->routeIs('admin.login'))
     <!-- Sidebar -->
     <aside class="flex w-full flex-col bg-[#142B45] text-white lg:sticky lg:top-0 lg:h-screen lg:min-h-screen">
         <div class="flex h-16 flex-shrink-0 items-center justify-between gap-3 border-b border-[#1e3a5f] px-5">
@@ -87,8 +87,7 @@
             </form>
         </nav>
     </aside>
-
-    <!-- Main Content -->
+@endunless
     <main class="min-w-0 w-full min-h-screen p-4 sm:p-6 lg:p-8">
         @include('admin.partials.flash')
 
@@ -97,8 +96,8 @@
         </div>
     </main>
 
+@unless (request()->routeIs('admin.login'))
     <script>
-        if (window.lucide) window.lucide.createIcons();
 
         const adminMenuToggle = document.getElementById('admin-menu-toggle');
         const adminSidebarNav = document.getElementById('admin-sidebar-nav');
@@ -123,5 +122,6 @@
             }
         });
     </script>
+@endunless
 </body>
 </html>

@@ -56,7 +56,11 @@ class PropertyController extends Controller
 
         if ($request->hasFile('main_image')) {
             $path = $request->file('main_image')->store('properties', 'public');
-            $property->update(['main_image' => $path]);
+            $property->images()->create([
+                'image_path' => $path,
+                'is_main' => true,
+                'sort_order' => 0,
+            ]);
         }
 
         if ($request->hasFile('images')) {
@@ -85,14 +89,14 @@ class PropertyController extends Controller
 
     public function show(Property $property)
     {
-        $property->load(['province', 'district', 'features', 'images']);
+        $property->load(['province', 'district', 'featuresList', 'images']);
 
         return view('admin.properties.show', compact('property'));
     }
 
     public function edit(Property $property)
     {
-        $property->load(['features', 'images']);
+        $property->load(['featuresList', 'images']);
         $provinces = Province::with('districts')->get();
         $features = PropertyFeature::orderBy('name')->get();
         $districts = District::where('province_id', $property->province_id)->get();
@@ -109,11 +113,16 @@ class PropertyController extends Controller
         $property->update($data);
 
         if ($request->hasFile('main_image')) {
-            if ($property->main_image) {
-                Storage::disk('public')->delete($property->main_image);
+            foreach ($property->mainImage as $oldMain) {
+                Storage::disk('public')->delete($oldMain->image_path);
+                $oldMain->delete();
             }
             $path = $request->file('main_image')->store('properties', 'public');
-            $property->update(['main_image' => $path]);
+            $property->images()->create([
+                'image_path' => $path,
+                'is_main' => true,
+                'sort_order' => 0,
+            ]);
         }
 
         if ($request->hasFile('images')) {
@@ -142,9 +151,6 @@ class PropertyController extends Controller
     {
         $propertyTitle = $property->title;
 
-        if ($property->main_image) {
-            Storage::disk('public')->delete($property->main_image);
-        }
         foreach ($property->images as $img) {
             Storage::disk('public')->delete($img->image_path);
         }

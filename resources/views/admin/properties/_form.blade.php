@@ -18,8 +18,8 @@
         <div>
             <label class="block text-sm font-medium text-[#182230] mb-2">Listing Type *</label>
             <select name="listing_type" required class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
-                <option value="sale" {{ old('listing_type', $property->listing_type ?? '') === 'sale' ? 'selected' : '' }}>For Sale</option>
-                <option value="rent" {{ old('listing_type', $property->listing_type ?? '') === 'rent' ? 'selected' : '' }}>For Rent</option>
+                <option value="sale" {{ old('listing_type', $property->purpose ?? '') === 'sale' ? 'selected' : '' }}>For Sale</option>
+                <option value="rent" {{ old('listing_type', $property->purpose ?? '') === 'rent' ? 'selected' : '' }}>For Rent</option>
             </select>
         </div>
 
@@ -111,7 +111,7 @@
             <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
                 @foreach($features as $feature)
                     <label class="flex items-center gap-2 text-sm">
-                        <input type="checkbox" name="features[]" value="{{ $feature->id }}" {{ in_array($feature->id, old('features', isset($property) ? $property->features->pluck('id')->toArray() : [])) ? 'checked' : '' }} class="text-[#159B78]">
+                        <input type="checkbox" name="features[]" value="{{ $feature->id }}" {{ in_array($feature->id, old('features', isset($property) ? $property->featuresList->pluck('id')->toArray() : [])) ? 'checked' : '' }} class="text-[#159B78]">
                         {{ $feature->name }}
                     </label>
                 @endforeach
@@ -124,6 +124,7 @@
                 <img src="{{ asset('storage/' . $property->main_image) }}" class="w-32 h-24 object-cover rounded-lg mb-2">
             @endif
             <input type="file" name="main_image" accept="image/*" class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl">
+            @error('main_image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
         </div>
 
         <div class="md:col-span-2">
@@ -131,7 +132,7 @@
             <input type="file" name="images[]" accept="image/*" multiple class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl">
             @if(isset($property) && $property->images->count())
                 <div class="flex flex-wrap gap-2 mt-3">
-                    @foreach($property->images as $img)
+                    @foreach($property->images->where('is_main', false) as $img)
                         <div class="relative">
                             <img src="{{ asset('storage/' . $img->image_path) }}" class="w-20 h-16 object-cover rounded-lg">
                             <form method="POST" action="{{ route('admin.property-images.destroy', $img) }}" class="absolute -top-1 -right-1">

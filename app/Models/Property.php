@@ -94,6 +94,11 @@ class Property extends Model
         return $query->where('is_featured', true);
     }
 
+    public function getMainImageAttribute(): ?string
+    {
+        return $this->mainImage()->first()?->image_path;
+    }
+
     public function getPriceFormattedAttribute(): string
     {
         return 'LKR ' . number_format($this->price);

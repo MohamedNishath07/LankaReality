@@ -18,11 +18,10 @@ use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\NotificationController as AdminNotificationController;
 
-// Public routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
-Route::get('/property/{slug}', [PropertyController::class, 'show'])->name('properties.show');
+Route::get('/property/{property:slug}', [PropertyController::class, 'show'])->name('properties.show');
 
 Route::get('/add-property', [PropertyRequestController::class, 'create'])->name('property-requests.create');
 Route::post('/add-property', [PropertyRequestController::class, 'store'])->name('property-requests.store');

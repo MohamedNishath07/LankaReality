@@ -22,7 +22,7 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
             <div><span class="text-[#182230]/50">Reference:</span> <strong>{{ $property->reference_number }}</strong></div>
             <div><span class="text-[#182230]/50">Category:</span> <strong>{{ ucfirst($property->category) }}</strong></div>
-            <div><span class="text-[#182230]/50">Type:</span> <strong>{{ ucfirst($property->listing_type) }}</strong></div>
+            <div><span class="text-[#182230]/50">Type:</span> <strong>{{ ucfirst($property->purpose) }}</strong></div>
             <div><span class="text-[#182230]/50">Price:</span> <strong class="text-[#159B78]">LKR {{ number_format($property->price) }}</strong></div>
             <div><span class="text-[#182230]/50">Status:</span> <strong>{{ ucfirst($property->status) }}</strong></div>
             <div><span class="text-[#182230]/50">Location:</span> <strong>{{ $property->city }}, {{ $property->district?->name }}, {{ $property->province?->name }}</strong></div>
@@ -35,11 +35,11 @@
             <p class="text-[#182230]/70 leading-relaxed">{{ $property->description }}</p>
         </div>
 
-        @if($property->features->count())
+        @if($property->featuresList->count())
             <div>
                 <h3 class="font-semibold text-[#142B45] mb-2">Features</h3>
                 <div class="flex flex-wrap gap-2">
-                    @foreach($property->features as $f)
+                    @foreach($property->featuresList as $f)
                         <span class="bg-[#EEF2F6] text-[#182230]/70 px-3 py-1 rounded-full text-xs">{{ $f->name }}</span>
                     @endforeach
                 </div>
@@ -50,7 +50,7 @@
             <div>
                 <h3 class="font-semibold text-[#142B45] mb-2">Images</h3>
                 <div class="flex flex-wrap gap-2">
-                    @foreach($property->images as $img)
+                    @foreach($property->images->where('is_main', false) as $img)
                         <img src="{{ asset('storage/' . $img->image_path) }}" class="w-24 h-20 object-cover rounded-lg">
                     @endforeach
                 </div>
