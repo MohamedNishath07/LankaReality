@@ -95,14 +95,9 @@ class PropertyRequestController extends Controller
                 PropertyImage::create([
                     'property_id' => $property->id,
                     'image_path' => Storage::disk('public')->exists($newPath) ? $newPath : $reqImg->image_path,
+                    'is_main' => $reqImg->is_main,
                     'sort_order' => $reqImg->sort_order,
                 ]);
-            }
-
-            if ($propertyRequest->main_image && Storage::disk('public')->exists($propertyRequest->main_image)) {
-                $newMain = str_replace('property-requests/', 'properties/', $propertyRequest->main_image);
-                Storage::disk('public')->copy($propertyRequest->main_image, $newMain);
-                $property->update(['main_image' => $newMain]);
             }
 
             $propertyRequest->update([
