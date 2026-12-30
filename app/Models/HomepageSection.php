@@ -13,6 +13,7 @@ class HomepageSection extends Model
         'name',
         'title',
         'description',
+        'image_path',
         'is_visible',
         'sort_order',
     ];

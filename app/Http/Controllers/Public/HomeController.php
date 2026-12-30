@@ -19,6 +19,8 @@ class HomeController extends Controller
 
         $slideshowDuration = (int) WebsiteSetting::get('ad_slideshow_duration', 5);
 
+        $sections = HomepageSection::visible()->get();
+
         $featuredProperties = Property::published()
             ->featured()
             ->with(['images', 'province', 'district'])
@@ -32,17 +34,15 @@ class HomeController extends Controller
             ->take(8)
             ->get();
 
-        $sections = HomepageSection::visible()->get();
-
         $provinces = Province::with('districts')->get();
 
         return view('home.index', compact(
             'settings',
             'ads',
             'slideshowDuration',
+            'sections',
             'featuredProperties',
             'latestProperties',
-            'sections',
             'provinces'
         ));
     }

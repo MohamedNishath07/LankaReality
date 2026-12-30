@@ -10,6 +10,8 @@ use App\Models\PropertyRequest;
 use App\Support\AdminNotifier;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\PropertyRequestStatusMail;
 use Illuminate\Support\Facades\Storage;
 
 class PropertyRequestController extends Controller
@@ -116,6 +118,10 @@ class PropertyRequestController extends Controller
             route('admin.properties.show', $property)
         );
 
+        if ($propertyRequest->seller_email) {
+            Mail::to($propertyRequest->seller_email)->send(new PropertyRequestStatusMail('approved', $propertyRequest->property_title, route('properties.show', $property)));
+        }
+
         return redirect()->route('admin.property-requests.index')->with('success', 'Request approved and property published.');
     }
 
@@ -129,6 +135,10 @@ class PropertyRequestController extends Controller
             'status' => 'rejected',
             'rejected_at' => now(),
         ]);
+
+        if ($propertyRequest->seller_email) {
+            Mail::to($propertyRequest->seller_email)->send(new PropertyRequestStatusMail('rejected', $propertyRequest->property_title));
+        }
 
         return redirect()->route('admin.property-requests.index')->with('success', 'Request rejected.');
     }
@@ -146,3 +156,4 @@ class PropertyRequestController extends Controller
         return redirect()->route('admin.property-requests.index')->with('success', 'Request deleted.');
     }
 }
+

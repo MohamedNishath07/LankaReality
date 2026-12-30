@@ -20,6 +20,7 @@ class HomepageRequest extends FormRequest
             $rules["sections.{$id}.subtitle"] = ['nullable', 'string', 'max:255'];
             $rules["sections.{$id}.content"] = ['nullable', 'string'];
             $rules["sections.{$id}.is_visible"] = ['boolean'];
+            $rules["sections.{$id}.sort_order"] = ['nullable', 'integer', 'min:0'];
         }
 
         return $rules;
