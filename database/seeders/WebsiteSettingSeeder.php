@@ -23,6 +23,8 @@ class WebsiteSettingSeeder extends Seeder
             'linkedin_link' => ['#', 'social'],
             'footer_description' => ['Your trusted partner for real estate in Sri Lanka.', 'footer'],
             'copyright_text' => ['&copy; 2026 LankaRealty. All rights reserved.', 'footer'],
+            'ad_slideshow_duration' => ['5', 'advertisements'],
+            'ad_slideshow_autoplay' => ['true', 'advertisements'],
         ];
 
         foreach ($settings as $key => [$value, $group]) {

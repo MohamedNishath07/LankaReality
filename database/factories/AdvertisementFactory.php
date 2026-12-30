@@ -19,7 +19,7 @@ class AdvertisementFactory extends Factory
             'image_path' => 'ads/' . $this->faker->imageUrl(800, 400, 'real-estate', true),
             'is_active' => $this->faker->boolean(80),
             'sort_order' => $this->faker->numberBetween(0, 10),
-            'duration' => 5000,
+            'duration' => 1,
         ];
     }
 }

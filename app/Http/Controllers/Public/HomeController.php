@@ -7,14 +7,17 @@ use App\Models\Advertisement;
 use App\Models\HomepageSection;
 use App\Models\Property;
 use App\Models\Province;
+use App\Models\WebsiteSetting;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        $settings = \App\Models\WebsiteSetting::allSettings();
+        $settings = WebsiteSetting::allSettings();
 
         $ads = Advertisement::active()->get();
+
+        $slideshowDuration = (int) WebsiteSetting::get('ad_slideshow_duration', 5);
 
         $featuredProperties = Property::published()
             ->featured()
@@ -36,6 +39,7 @@ class HomeController extends Controller
         return view('home.index', compact(
             'settings',
             'ads',
+            'slideshowDuration',
             'featuredProperties',
             'latestProperties',
             'sections',

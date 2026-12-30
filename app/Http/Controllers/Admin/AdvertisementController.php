@@ -31,7 +31,7 @@ class AdvertisementController extends Controller
         unset($data['image']);
         $data['is_active'] = $request->boolean('is_active', true);
         $data['sort_order'] = $data['sort_order'] ?? 0;
-        $data['duration'] = $data['duration'] ?? 5;
+        $data['duration'] = $data['duration'] ?? 1;
 
         Advertisement::create($data);
 

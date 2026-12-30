@@ -30,7 +30,7 @@
                     </td>
                     <td class="px-4 py-3 font-medium text-[#142B45]">{{ $ad->title }}</td>
                     <td class="px-4 py-3">{{ $ad->sort_order }}</td>
-                    <td class="px-4 py-3">{{ $ad->duration }}s</td>
+                    <td class="px-4 py-3">{{ $ad->duration }} months</td>
                     <td class="px-4 py-3">
                         <form method="POST" action="{{ route('admin.advertisements.toggle', $ad) }}" class="inline">
                             @csrf

@@ -43,7 +43,7 @@
                 <input type="number" name="sort_order" value="{{ old('sort_order', $advertisement->sort_order) }}" class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
             </div>
             <div>
-                <label class="block text-sm font-medium text-[#182230] mb-2">Duration (seconds)</label>
+                <label class="block text-sm font-medium text-[#182230] mb-2">Duration (months)</label>
                 <input type="number" name="duration" value="{{ old('duration', $advertisement->duration) }}" min="1" class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
             </div>
         </div>

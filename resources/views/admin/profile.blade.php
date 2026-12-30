@@ -76,7 +76,7 @@
             <div class="p-5 sm:p-6">
                 <!-- Profile details -->
                 <div data-panel="details">
-                    <form method="POST" action="{{ route('admin.profile.update') }}" class="space-y-4">
+                    <form method="POST" action="{{ route('admin.profile.update') }}" enctype="multipart/form-data" class="space-y-4">
                         @csrf
                         @method('PUT')
 
@@ -102,6 +102,25 @@
                                 class="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none @error('phone') border-red-500 @enderror">
                             <p class="text-xs text-[#182230]/45 mt-1">Optional. Used for account contact only.</p>
                             @error('phone') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-[#182230] mb-1.5">Profile picture</label>
+                                <div class="flex items-center gap-4 mb-2">
+                                    @if(!empty($user->avatar))
+                                        <img src="{{ asset('storage/' . $user->avatar) }}" class="w-16 h-16 rounded-full object-cover border-2 border-[#EEF2F6]" alt="Avatar">
+                                    @else
+                                        <div class="w-16 h-16 rounded-full bg-[#EEF2F6] flex items-center justify-center text-[#182230]/40 text-xs font-medium">
+                                            {{ strtoupper(substr($user->name, 0, 1)) }}
+                                        </div>
+                                    @endif
+                                </div>
+                                <input type="file" name="avatar" accept="image/*"
+                                    class="w-full px-4 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none @error('avatar') border-red-500 @enderror">
+                                @error('avatar') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                                <p class="text-xs text-[#182230]/45 mt-1">JPG, PNG or WebP. Max 2 MB.</p>
+                            </div>
                         </div>
 
                         <div class="flex items-center gap-3 pt-2">

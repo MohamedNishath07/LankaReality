@@ -38,7 +38,7 @@ class AdminAdvertisementsTest extends TestCase
             'image' => \Illuminate\Http\UploadedFile::fake()->image('ad.jpg'),
             'sort_order' => 1,
             'is_active' => true,
-            'duration' => 5,
+            'duration' => 1,
         ]);
 
         $response->assertRedirect('/admin/advertisements');
@@ -64,7 +64,7 @@ class AdminAdvertisementsTest extends TestCase
             'description' => 'Updated description',
             'sort_order' => 2,
             'is_active' => true,
-            'duration' => 5,
+            'duration' => 1,
         ]);
 
         $response->assertRedirect('/admin/advertisements');
