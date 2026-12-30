@@ -15,8 +15,8 @@
     </div>
 
     <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-6 space-y-4">
-        @if($property->main_image)
-            <img src="{{ asset('storage/' . $property->main_image) }}" class="w-full h-64 object-cover rounded-xl">
+        @if($property->mainImage->first())
+            <img src="{{ asset('storage/' . $property->mainImage->first()->image_path) }}" class="w-full h-64 object-cover rounded-xl">
         @endif
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">

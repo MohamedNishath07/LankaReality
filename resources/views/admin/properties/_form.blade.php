@@ -120,8 +120,8 @@
 
         <div class="md:col-span-2">
             <label class="block text-sm font-medium text-[#182230] mb-2">Main Image</label>
-            @if(isset($property) && $property->main_image)
-                <img src="{{ asset('storage/' . $property->main_image) }}" class="w-32 h-24 object-cover rounded-lg mb-2">
+            @if(isset($property) && $property->mainImage->first())
+                <img src="{{ asset('storage/' . $property->mainImage->first()->image_path) }}" class="w-32 h-24 object-cover rounded-lg mb-2">
             @endif
             <input type="file" name="main_image" accept="image/*" class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl">
             @error('main_image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror

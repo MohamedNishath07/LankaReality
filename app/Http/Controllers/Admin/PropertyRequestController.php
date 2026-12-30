@@ -82,6 +82,7 @@ class PropertyRequestController extends Controller
                 'building_size' => $propertyRequest->building_size,
                 'building_size_unit' => $propertyRequest->building_size_unit,
                 'status' => 'published',
+                'is_published' => true,
                 'published_at' => now(),
                 'is_featured' => false,
             ]);
