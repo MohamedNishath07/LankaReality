@@ -102,5 +102,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Admin Profile
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.updatePassword');
     });
 });
