@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\Advertisement;
 use App\Models\HomepageSection;
 use App\Models\Property;
 use App\Models\Province;
@@ -14,10 +13,6 @@ class HomeController extends Controller
     public function index()
     {
         $settings = WebsiteSetting::allSettings();
-
-        $ads = Advertisement::active()->get();
-
-        $slideshowDuration = (int) WebsiteSetting::get('ad_slideshow_duration', 5);
 
         $sections = HomepageSection::visible()->get();
 
@@ -38,8 +33,6 @@ class HomeController extends Controller
 
         return view('home.index', compact(
             'settings',
-            'ads',
-            'slideshowDuration',
             'sections',
             'featuredProperties',
             'latestProperties',
