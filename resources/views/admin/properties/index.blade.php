@@ -8,7 +8,7 @@
 </x-admin-page-header>
 
 <x-admin-card class="mb-6">
-    <form method="GET" class="p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
+    <form method="GET" class="p-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search title..." class="px-4 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
         <select name="status" class="px-4 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
             <option value="">All Status</option>
@@ -28,7 +28,7 @@
 
 <x-admin-card>
     <div class="overflow-x-auto">
-        <table class="w-full text-sm">
+        <table class="record-list w-full text-sm">
         <thead class="bg-[#F8FAFC] text-[#182230]/60 text-xs uppercase">
             <tr>
                 <th class="text-left px-4 py-3">Image</th>
@@ -43,17 +43,17 @@
         <tbody class="divide-y divide-[#EEF2F6]">
             @forelse($properties as $property)
                 <tr class="hover:bg-[#F8FAFC]">
-                    <td class="px-4 py-3">
+                    <td data-label="Image" class="px-4 py-3">
                         @if($property->mainImage->first())
                             <img src="{{ asset('storage/' . $property->mainImage->first()->image_path) }}" class="w-14 h-10 object-cover rounded-lg">
                         @else
                             <div class="w-14 h-10 bg-[#EEF2F6] rounded-lg flex items-center justify-center text-xs text-[#182230]/40">No img</div>
                         @endif
                     </td>
-                    <td class="px-4 py-3 font-medium text-[#142B45]">{{ $property->title }}</td>
-                    <td class="px-4 py-3 text-[#182230]/70">{{ ucfirst($property->category) }}</td>
-                    <td class="px-4 py-3 text-[#159B78] font-semibold">LKR {{ number_format($property->price) }}</td>
-                    <td class="px-4 py-3">
+                    <td data-label="Title" class="px-4 py-3 font-medium text-[#142B45]">{{ $property->title }}</td>
+                    <td data-label="Category" class="px-4 py-3 text-[#182230]/70">{{ ucfirst($property->category) }}</td>
+                    <td data-label="Price" class="px-4 py-3 text-[#159B78] font-semibold">LKR {{ number_format($property->price) }}</td>
+                    <td data-label="Status" class="px-4 py-3">
                         @php
     $badgeTone = match($property->status) {
         'published' => 'green',
@@ -67,12 +67,14 @@
     {{ ucfirst($property->status) }}
 </x-admin-badge>
                     </td>
-                    <td class="px-4 py-3">
+                    <td data-label="Featured" class="px-4 py-3">
                         @if($property->is_featured)
-                            <span class="text-[#159B78]"><i data-lucide="star" class="w-4 h-4 inline"></i></span>
+                            <span class="text-[#159B78]">Yes</span>
+                        @else
+                            No
                         @endif
                     </td>
-                    <td class="px-4 py-3 text-right space-x-2">
+                    <td data-label="Actions" class="px-4 py-3 text-right space-x-2">
                         <a href="{{ route('admin.properties.edit', $property) }}" class="text-[#142B45] hover:underline text-xs font-medium">Edit</a>
                         <a href="{{ route('admin.properties.show', $property) }}" class="text-[#159B78] hover:underline text-xs font-medium">View</a>
                         <form method="POST" action="{{ route('admin.properties.destroy', $property) }}" class="inline" onsubmit="return confirm('Delete this property?')">

@@ -11,7 +11,7 @@
         [x-cloak] { display: none !important; }
     </style>
 </head>
-<body class="min-h-screen overflow-x-hidden bg-[#EEF2F6] text-[#182230] antialiased @unless (request()->routeIs('admin.login')) lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] @endunless">
+<body class="admin-site min-h-screen bg-[#EEF2F6] text-[#182230] antialiased @unless (request()->routeIs('admin.login')) lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] @endunless">
 
 @unless (request()->routeIs('admin.login'))
     <!-- Sidebar -->
@@ -24,9 +24,11 @@
                 <span class="truncate text-lg font-bold tracking-tight text-white">{{ $siteSettings['website_name'] ?? 'LankaRealty' }}</span>
             </div>
             <button type="button" id="admin-menu-toggle" aria-controls="admin-sidebar-nav" aria-expanded="false" aria-label="Open navigation menu"
-                class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-white transition hover:bg-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#159B78] lg:hidden">
-                <i id="admin-menu-open-icon" data-lucide="menu" class="h-5 w-5"></i>
-                <i id="admin-menu-close-icon" data-lucide="x" class="hidden h-5 w-5"></i>
+                class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg text-white transition hover:bg-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#159B78] lg:hidden">
+                <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path id="admin-menu-open-icon" d="M3 6h18M3 12h18M3 18h18"/>
+                    <path id="admin-menu-close-icon" class="hidden" d="M5 5l14 14M5 19L19 5"/>
+                </svg>
             </button>
         </div>
 

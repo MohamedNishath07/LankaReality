@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="max-w-4xl">
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 class="text-2xl font-bold text-[#142B45]">Property Request #{{ $propertyRequest->reference_number }}</h1>
         <span class="px-3 py-1 rounded-full text-sm font-semibold
             @if($propertyRequest->status === 'approved') bg-green-100 text-green-700
@@ -28,9 +28,9 @@
         <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-6">
             <h3 class="font-semibold text-[#142B45] mb-3">Property Information</h3>
             <div class="space-y-2 text-sm">
-                <div><span class="text-[#182230]/50">Title:</span> <strong>{{ $propertyRequest->title }}</strong></div>
+                <div><span class="text-[#182230]/50">Title:</span> <strong>{{ $propertyRequest->property_title }}</strong></div>
                 <div><span class="text-[#182230]/50">Category:</span> <strong>{{ ucfirst($propertyRequest->category) }}</strong></div>
-                <div><span class="text-[#182230]/50">Type:</span> <strong>{{ ucfirst($propertyRequest->listing_type) }}</strong></div>
+                <div><span class="text-[#182230]/50">Type:</span> <strong>{{ ucfirst($propertyRequest->purpose) }}</strong></div>
                 <div><span class="text-[#182230]/50">Price:</span> <strong class="text-[#159B78]">LKR {{ number_format($propertyRequest->price) }}</strong></div>
                 <div><span class="text-[#182230]/50">Location:</span> <strong>{{ $propertyRequest->city }}, {{ $propertyRequest->district?->name }}, {{ $propertyRequest->province?->name }}</strong></div>
                 <div><span class="text-[#182230]/50">Bedrooms:</span> <strong>{{ $propertyRequest->bedrooms ?? '-' }}</strong></div>
@@ -83,9 +83,9 @@
         </div>
     @endif
 
-    @if($propertyRequest->status === 'approved' && $propertyRequest->approved_property_id)
+    @if($propertyRequest->status === 'approved' && $propertyRequest->property_id)
         <div class="mt-4">
-            <a href="{{ route('admin.properties.show', $propertyRequest->approved_property_id) }}" class="text-[#159B78] hover:underline font-medium">View Published Property →</a>
+            <a href="{{ route('admin.properties.show', $propertyRequest->property_id) }}" class="text-[#159B78] hover:underline font-medium">View Published Property →</a>
         </div>
     @endif
 </div>

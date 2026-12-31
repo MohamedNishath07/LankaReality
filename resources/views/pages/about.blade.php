@@ -18,7 +18,7 @@
                 <p class="text-[#182230]/80 text-lg whitespace-pre-line leading-relaxed mb-6">
                     {{ $settings['about_details'] }}
                 </p>
-                <div class="flex gap-4">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 text-center">
                     <a href="{{ route('properties.index') }}" class="bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-dark transition">Browse Properties</a>
                     <a href="{{ route('property-requests.create') }}" class="border border-primary text-primary px-6 py-3 rounded-xl font-semibold hover:bg-primary hover:text-white transition">List Your Property</a>
                 </div>

@@ -22,7 +22,7 @@
 
             <!-- Seller Information -->
             <div>
-                <h2 class="text-lg font-bold text-primary mb-6 flex items-center gap-2 whitespace-nowrap">
+                <h2 class="text-lg font-bold text-primary mb-6 flex items-center gap-2">
                     <i data-lucide="user" class="w-5 h-5"></i> Seller Information
                 </h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

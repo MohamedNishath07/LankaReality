@@ -12,7 +12,7 @@
             <span class="text-secondary font-bold">{{ $property->price_formatted }}</span>
         </div>
         <p class="text-[#182230]/60 text-sm mb-3 line-clamp-2">{{ $property->city }}, {{ optional($property->district)->name ?? '' }}</p>
-        <div class="flex gap-4 text-xs text-[#182230]/70 mb-3">
+        <div class="flex flex-wrap gap-3 text-xs text-[#182230]/70 mb-3">
             <span class="flex items-center gap-1"><i data-lucide="bed" class="w-3 h-3"></i>{{ $property->bedrooms ?? 'â€”' }} BD</span>
             <span class="flex items-center gap-1"><i data-lucide="bath" class="w-3 h-3"></i>{{ $property->bathrooms ?? 'â€”' }} BA</span>
             @if ($property->land_size)

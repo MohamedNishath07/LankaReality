@@ -2,14 +2,14 @@
 @if ($latestProperties->count() > 0)
 <section class="bg-[#EEF2F6] py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-end mb-8">
+        <div class="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:items-end mb-8">
             <div>
                 <h2 class="text-3xl font-bold text-primary mb-2">{{ $section->title ?? 'Latest Properties' }}</h2>
                 <p class="text-[#182230]/70">{{ $section->description ?? 'Recently added listings' }}</p>
             </div>
-            <a href="{{ route('properties.index') }}" class="text-secondary font-medium hover:text-secondary-dark transition">View all</a>
+            <a href="{{ route('properties.index') }}" class="shrink-0 text-secondary font-medium hover:text-secondary-dark transition">View all</a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             @foreach ($latestProperties as $property)
                 @include('properties.partials.card', ['property' => $property])
             @endforeach

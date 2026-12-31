@@ -3,18 +3,18 @@
         <div class="flex justify-between min-h-16 gap-4 items-center">
             <div class="flex items-center gap-2">
                 @if (!empty($settings['logo']))
-                    <img src="{{ asset('storage/' . $settings['logo']) }}" alt="Logo" class="h-10 w-auto max-w-32 object-contain">
+                    <img src="{{ asset('storage/' . $settings['logo']) }}" alt="Logo" class="h-10 w-auto max-w-20 sm:max-w-32 object-contain">
                 @else
                     <div class="h-10 w-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">
                         {{ strtoupper(substr($settings['website_name'] ?? 'LR', 0, 2)) }}
                     </div>
                 @endif
-                <span class="font-bold text-xl text-primary tracking-tight">
+                <span class="font-bold text-lg sm:text-xl text-primary tracking-tight">
                     {{ $settings['website_name'] ?? 'LankaRealty' }}
                 </span>
             </div>
 
-            <div class="hidden md:flex flex-wrap justify-end items-center gap-4 py-2">
+            <div class="hidden lg:flex flex-wrap justify-end items-center gap-4 py-2">
                 @for($slot = 1; $slot <= 5; $slot++)
                     @if($settings["navigation_{$slot}_label"])
                         <a href="{{ $settings["navigation_{$slot}_url"] }}" class="{{ $slot === 5 ? 'bg-primary text-white px-5 py-2 rounded-lg font-medium hover:bg-primary-dark transition' : 'text-[#182230] font-medium hover:text-secondary transition' }}">{{ $settings["navigation_{$slot}_label"] }}</a>
@@ -22,8 +22,8 @@
                 @endfor
             </div>
 
-            <div class="md:hidden flex items-center gap-2">
-                <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="text-[#182230]">
+            <div class="lg:hidden flex items-center gap-2">
+                <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="min-h-11 px-2 text-[#182230]">
                     <span>Menu</span>
                 </button>
             </div>
@@ -31,7 +31,7 @@
     </div>
 
     <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-[#EEF2F6] p-4 space-y-2">
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-[#EEF2F6] p-4 space-y-2">
         @for($slot = 1; $slot <= 5; $slot++)
             @if($settings["navigation_{$slot}_label"])
                 <a href="{{ $settings["navigation_{$slot}_url"] }}" class="{{ $slot === 5 ? 'block px-4 py-2 bg-primary text-white text-center rounded font-medium' : 'block px-4 py-2 text-[#182230] hover:bg-[#EEF2F6] rounded' }}">{{ $settings["navigation_{$slot}_label"] }}</a>

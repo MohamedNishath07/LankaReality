@@ -21,7 +21,7 @@
 
 <x-admin-card>
     <div class="overflow-x-auto">
-        <table class="w-full text-sm">
+        <table class="record-list w-full text-sm">
         <thead class="bg-[#F8FAFC] text-[#182230]/60 text-xs uppercase">
             <tr>
                 <th class="text-left px-4 py-3">Ref</th>
@@ -36,12 +36,12 @@
         <tbody class="divide-y divide-[#EEF2F6]">
             @forelse($requests as $req)
                 <tr class="hover:bg-[#F8FAFC]">
-                    <td class="px-4 py-3 font-mono text-xs">{{ $req->reference_number }}</td>
-                    <td class="px-4 py-3 font-medium text-[#142B45]">{{ $req->title }}</td>
-                    <td class="px-4 py-3 text-[#182230]/70">{{ $req->seller_name }}</td>
-                    <td class="px-4 py-3 text-[#182230]/70">{{ ucfirst($req->category) }}</td>
-                    <td class="px-4 py-3 text-[#159B78] font-semibold">LKR {{ number_format($req->price) }}</td>
-                    <td class="px-4 py-3">
+                    <td data-label="Ref" class="px-4 py-3 font-mono text-xs">{{ $req->reference_number }}</td>
+                    <td data-label="Title" class="px-4 py-3 font-medium text-[#142B45]">{{ $req->property_title }}</td>
+                    <td data-label="Seller" class="px-4 py-3 text-[#182230]/70">{{ $req->seller_name }}</td>
+                    <td data-label="Category" class="px-4 py-3 text-[#182230]/70">{{ ucfirst($req->category) }}</td>
+                    <td data-label="Price" class="px-4 py-3 text-[#159B78] font-semibold">LKR {{ number_format($req->price) }}</td>
+                    <td data-label="Status" class="px-4 py-3">
                         @php
     $badgeTone = match($req->status) {
         'approved' => 'green',
@@ -53,7 +53,7 @@
     {{ ucfirst($req->status) }}
 </x-admin-badge>
                     </td>
-                    <td class="px-4 py-3 text-right space-x-2">
+                    <td data-label="Actions" class="px-4 py-3 text-right space-x-2">
                         <a href="{{ route('admin.property-requests.show', $req) }}" class="text-[#142B45] hover:underline text-xs font-medium">View</a>
                         <a href="{{ route('admin.property-requests.edit', $req) }}" class="text-[#159B78] hover:underline text-xs font-medium">Edit</a>
                     </td>

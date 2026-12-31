@@ -69,8 +69,8 @@
         <!-- Account panels -->
         <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-hidden">
             <div class="flex gap-1 border-b border-[#EEF2F6] px-3 sm:px-5 overflow-x-auto" role="tablist" aria-label="Profile sections">
-                <button type="button" data-tab="details" class="tab-btn px-4 py-3.5 text-sm font-semibold whitespace-nowrap border-b-2 border-[#159B78] text-[#142B45]">Profile details</button>
-                <button type="button" data-tab="security" class="tab-btn px-4 py-3.5 text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-[#182230]/55 hover:text-[#142B45]">Security</button>
+                <button type="button" data-tab="details" class="tab-btn px-2 sm:px-4 py-3.5 text-sm font-semibold whitespace-nowrap border-b-2 border-[#159B78] text-[#142B45]">Profile details</button>
+                <button type="button" data-tab="security" class="tab-btn px-2 sm:px-4 py-3.5 text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-[#182230]/55 hover:text-[#142B45]">Security</button>
             </div>
 
             <div class="p-5 sm:p-6">
@@ -123,7 +123,7 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-3 pt-2">
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
                             <button type="submit" class="bg-[#142B45] text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-[#0e2034] transition">Save changes</button>
                             <span class="text-xs text-[#182230]/45">Changes apply immediately to your account.</span>
                         </div>
@@ -161,7 +161,7 @@
 
                         <p class="text-xs text-[#182230]/50">Use at least 8 characters. Do not reuse your current password.</p>
 
-                        <div class="flex items-center gap-3 pt-2">
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
                             <button type="submit" class="bg-[#159B78] text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-[#128a6a] transition">Update password</button>
                         </div>
                     </form>

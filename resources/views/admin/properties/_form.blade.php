@@ -79,7 +79,7 @@
 
         <div data-land-size-field class="{{ old('category', $property->category ?? '') === 'commercial' ? 'hidden' : '' }}">
             <label class="block text-sm font-medium text-[#182230] mb-2">Land Size</label>
-            <div class="flex gap-2">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                 <input type="number" name="land_size" value="{{ old('land_size', $property->land_size ?? '') }}" min="0" step="0.01" class="flex-1 px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
                 <select name="land_size_unit" class="px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
                     @foreach(['perches','acres','sqft','sqm'] as $u)
@@ -91,7 +91,7 @@
 
         <div data-building-size-field class="{{ in_array(old('category', $property->category ?? ''), ['house', 'apartment', 'commercial'], true) ? '' : 'hidden' }}">
             <label class="block text-sm font-medium text-[#182230] mb-2">Building Size</label>
-            <div class="flex gap-2">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                 <input type="number" name="building_size" value="{{ old('building_size', $property->building_size ?? '') }}" min="0" step="0.01" class="flex-1 px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
                 <select name="building_size_unit" class="px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
                     @foreach(['sqft','sqm'] as $u)
@@ -135,10 +135,8 @@
                     @foreach($property->images->where('is_main', false) as $img)
                         <div class="relative">
                             <img src="{{ asset('storage/' . $img->image_path) }}" class="w-20 h-16 object-cover rounded-lg">
-                            <form method="POST" action="{{ route('admin.property-images.destroy', $img) }}" class="absolute -top-1 -right-1">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">&times;</button>
-                            </form>
+                            <button type="submit" form="delete-image-{{ $img->id }}" aria-label="Remove image {{ $loop->iteration }}"
+                                    class="absolute -top-1 -right-1 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center">&times;</button>
                         </div>
                     @endforeach
                 </div>

@@ -23,8 +23,8 @@
                 <button type="button" data-shift="-1" class="rounded-lg border p-2">Move up</button>
                 <button type="button" data-shift="1" class="rounded-lg border p-2">Move down</button>
             </div>
-            <img class="w-40 rounded-lg" src="{{ asset('storage/'.$path) }}" alt="Slide {{ $loop->iteration }}">
-            <label class="min-w-0 flex-1">Replace image
+            <img class="w-full sm:w-40 rounded-lg" src="{{ asset('storage/'.$path) }}" alt="Slide {{ $loop->iteration }}">
+            <label class="min-w-0 basis-full sm:flex-1">Replace image
                 <input class="block w-full mt-2" type="file" name="slides[replace][{{ $id }}]" accept="image/jpeg,image/png,image/webp">
             </label>
             <label class="text-red-700">

@@ -1,6 +1,6 @@
 <footer class="bg-primary text-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             <div class="col-span-1 md:col-span-1">
                 @if (!empty($settings['logo']))
                     <img src="{{ asset('storage/' . $settings['logo']) }}" alt="Logo" class="h-10 w-auto mb-4">

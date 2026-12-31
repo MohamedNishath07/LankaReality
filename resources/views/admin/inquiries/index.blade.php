@@ -11,7 +11,7 @@
 </div>
 
 <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-x-auto">
-    <table class="w-full text-sm">
+    <table class="record-list w-full text-sm">
         <thead class="bg-[#F8FAFC] text-[#182230]/60 text-xs uppercase">
             <tr>
                 <th class="text-left px-4 py-3">Name</th>
@@ -25,16 +25,16 @@
         <tbody class="divide-y divide-[#EEF2F6]">
             @forelse($inquiries as $inquiry)
                 <tr class="hover:bg-[#F8FAFC]">
-                    <td class="px-4 py-3 font-medium text-[#142B45]">{{ $inquiry->customer_name }}</td>
-                    <td class="px-4 py-3 text-[#182230]/70">{{ $inquiry->customer_email }}</td>
-                    <td class="px-4 py-3 text-[#182230]/70">{{ $inquiry->property?->title ?? $inquiry->subject ?? 'General' }}</td>
-                    <td class="px-4 py-3">
+                    <td data-label="Name" class="px-4 py-3 font-medium text-[#142B45]">{{ $inquiry->customer_name }}</td>
+                    <td data-label="Email" class="px-4 py-3 text-[#182230]/70">{{ $inquiry->customer_email }}</td>
+                    <td data-label="Property or subject" class="px-4 py-3 text-[#182230]/70">{{ $inquiry->property?->title ?? $inquiry->subject ?? 'General' }}</td>
+                    <td data-label="Status" class="px-4 py-3">
                         <span class="px-2.5 py-1 rounded-full text-xs font-semibold {{ $inquiry->is_read ? 'bg-gray-100 text-gray-700' : 'bg-yellow-100 text-yellow-700' }}">
                             {{ $inquiry->is_read ? 'Read' : 'Unread' }}
                         </span>
                     </td>
-                    <td class="px-4 py-3 text-[#182230]/50">{{ $inquiry->created_at->format('M d, Y') }}</td>
-                    <td class="px-4 py-3 text-right space-x-2">
+                    <td data-label="Date" class="px-4 py-3 text-[#182230]/50">{{ $inquiry->created_at->format('M d, Y') }}</td>
+                    <td data-label="Actions" class="px-4 py-3 text-right space-x-2">
                         <a href="{{ route('admin.inquiries.show', $inquiry) }}" class="text-[#142B45] hover:underline text-xs font-medium">View</a>
                         <form method="POST" action="{{ route('admin.inquiries.destroy', $inquiry) }}" class="inline" onsubmit="return confirm('Delete?')">
                             @csrf @method('DELETE')

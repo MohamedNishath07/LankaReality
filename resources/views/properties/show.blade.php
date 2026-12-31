@@ -16,7 +16,7 @@
                         <img src="{{ asset('storage/' . $image->image_path) }}" alt="{{ $property->title }}" class="w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition border border-[#EEF2F6]">
                     @endforeach
                 </div>
-                <div class="relative h-80 lg:h-96 rounded-3xl overflow-hidden shadow-xl border border-[#EEF2F6]">
+                <div class="relative h-56 sm:h-80 lg:h-96 rounded-3xl overflow-hidden shadow-xl border border-[#EEF2F6]">
                     <img src="{{ $property->mainImage->first() ? asset('storage/' . $property->mainImage->first()->image_path) : 'https://placehold.co/800x600?text=Property' }}" alt="{{ $property->title }}" class="w-full h-full object-cover">
                 </div>
             </div>
@@ -37,17 +37,17 @@
                 <div class="bg-white p-6 rounded-2xl border border-[#EEF2F6]">
                     <h3 class="text-lg font-bold text-primary mb-4">Property Details</h3>
                     <div class="space-y-3 text-sm text-[#182230]/80">
-                        <p class="flex justify-between"><span>Reference:</span> <span class="font-semibold text-primary">{{ $property->reference_number }}</span></p>
-                        <p class="flex justify-between"><span>Category:</span> <span>{{ ucfirst($property->category) }}</span></p>
-                        <p class="flex justify-between"><span>Purpose:</span> <span>{{ ucfirst($property->purpose) }}</span></p>
-                        <p class="flex justify-between"><span>Location:</span> <span>{{ $property->city }}, {{ optional($property->district)->name }}, {{ optional($property->province)->name }}</span></p>
-                        <p class="flex justify-between"><span>Bedrooms:</span> <span>{{ $property->bedrooms ?? 'Not specified' }}</span></p>
-                        <p class="flex justify-between"><span>Bathrooms:</span> <span>{{ $property->bathrooms ?? 'Not specified' }}</span></p>
+                        <p class="flex flex-wrap justify-between gap-x-3"><span>Reference:</span> <span class="font-semibold text-primary">{{ $property->reference_number }}</span></p>
+                        <p class="flex flex-wrap justify-between gap-x-3"><span>Category:</span> <span>{{ ucfirst($property->category) }}</span></p>
+                        <p class="flex flex-wrap justify-between gap-x-3"><span>Purpose:</span> <span>{{ ucfirst($property->purpose) }}</span></p>
+                        <p class="flex flex-wrap justify-between gap-x-3"><span>Location:</span> <span>{{ $property->city }}, {{ optional($property->district)->name }}, {{ optional($property->province)->name }}</span></p>
+                        <p class="flex flex-wrap justify-between gap-x-3"><span>Bedrooms:</span> <span>{{ $property->bedrooms ?? 'Not specified' }}</span></p>
+                        <p class="flex flex-wrap justify-between gap-x-3"><span>Bathrooms:</span> <span>{{ $property->bathrooms ?? 'Not specified' }}</span></p>
                         @if ($property->land_size)
-                            <p class="flex justify-between"><span>Land Size:</span> <span>{{ $property->land_size }} sq ft</span></p>
+                            <p class="flex flex-wrap justify-between gap-x-3"><span>Land Size:</span> <span>{{ $property->land_size }} sq ft</span></p>
                         @endif
                         @if ($property->building_size)
-                            <p class="flex justify-between"><span>Building Size:</span> <span>{{ $property->building_size }} sq ft</span></p>
+                            <p class="flex flex-wrap justify-between gap-x-3"><span>Building Size:</span> <span>{{ $property->building_size }} sq ft</span></p>
                         @endif
                     </div>
                 </div>
@@ -86,7 +86,7 @@
                     @endif
                     <form action="{{ route('inquiries.store', $property->id) }}" method="POST" class="space-y-4">
                         @csrf
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-[#182230] mb-1">Your Name</label>
                                 <input type="text" name="customer_name" required class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-secondary outline-none">

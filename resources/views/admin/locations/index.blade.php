@@ -6,14 +6,14 @@
 <div class="max-w-5xl">
     <h1 class="text-2xl font-bold text-[#142B45] mb-6">Location Management</h1>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <form method="POST" action="{{ route('admin.locations.provinces.store') }}" class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-4 flex gap-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 mb-6">
+        <form method="POST" action="{{ route('admin.locations.provinces.store') }}" class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-4 flex flex-col gap-3">
             @csrf
             <input type="text" name="name" placeholder="New province" required class="flex-1 px-3 py-2 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none text-sm">
             <button type="submit" class="bg-[#142B45] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[#0e2034] transition">Add</button>
         </form>
 
-        <form method="POST" action="{{ route('admin.locations.districts.store') }}" class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-4 flex gap-2">
+        <form method="POST" action="{{ route('admin.locations.districts.store') }}" class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-4 flex flex-col gap-3">
             @csrf
             <select name="province_id" required class="px-3 py-2 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl text-sm">
                 <option value="">Province</option>
@@ -25,7 +25,7 @@
             <button type="submit" class="bg-[#142B45] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[#0e2034] transition">Add</button>
         </form>
 
-        <form method="POST" action="{{ route('admin.locations.cities.store') }}" class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-4 flex gap-2">
+        <form method="POST" action="{{ route('admin.locations.cities.store') }}" class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-4 flex flex-col gap-3">
             @csrf
             <select name="district_id" required class="px-3 py-2 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl text-sm">
                 <option value="">District</option>
