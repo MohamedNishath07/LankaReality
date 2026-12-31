@@ -33,10 +33,9 @@
                 <div><span class="text-[#182230]/50">Type:</span> <strong>{{ ucfirst($propertyRequest->purpose) }}</strong></div>
                 <div><span class="text-[#182230]/50">Price:</span> <strong class="text-[#159B78]">LKR {{ number_format($propertyRequest->price) }}</strong></div>
                 <div><span class="text-[#182230]/50">Location:</span> <strong>{{ $propertyRequest->city }}, {{ $propertyRequest->district?->name }}, {{ $propertyRequest->province?->name }}</strong></div>
-                <div><span class="text-[#182230]/50">Bedrooms:</span> <strong>{{ $propertyRequest->bedrooms ?? '-' }}</strong></div>
-                <div><span class="text-[#182230]/50">Bathrooms:</span> <strong>{{ $propertyRequest->bathrooms ?? '-' }}</strong></div>
-                <div><span class="text-[#182230]/50">Land Size:</span> <strong>{{ $propertyRequest->land_size }} {{ $propertyRequest->land_size_unit }}</strong></div>
-                <div><span class="text-[#182230]/50">Building Size:</span> <strong>{{ $propertyRequest->building_size }} {{ $propertyRequest->building_size_unit }}</strong></div>
+                @foreach(\App\Support\PropertyDetails::values($propertyRequest) as $field => $value)
+                    <div><span class="text-[#182230]/50">{{ \App\Support\PropertyDetails::LABELS[$field] }}:</span> <strong>{{ $value }}</strong></div>
+                @endforeach
             </div>
         </div>
     </div>

@@ -29,7 +29,8 @@ class PropertyRequestController extends Controller
             'seller_phone' => ['required', 'string', 'max:255'],
             'seller_whatsapp' => ['nullable', 'string', 'max:255'],
             'property_title' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'in:land,house,apartment,commercial,other'],
+            'category' => ['required', 'string', 'in:land,house,apartment,commercial,other'],
+            ...\App\Support\PropertyDetails::rules($request->input('category')),
             'purpose' => ['required', 'in:sale,rent'],
             'price' => ['required', 'numeric', 'min:0'],
             'description' => ['required', 'string'],
@@ -39,15 +40,12 @@ class PropertyRequestController extends Controller
             'city' => ['required', 'string', 'max:255'],
             'address' => ['nullable', 'string'],
             'google_maps_location' => ['nullable', 'url'],
-            'land_size' => ['nullable', 'numeric', 'min:0'],
-            'building_size' => ['nullable', 'numeric', 'min:0'],
-            'bedrooms' => ['nullable', 'integer', 'min:0'],
-            'bathrooms' => ['nullable', 'integer', 'min:0'],
             'terms' => ['required', 'accepted'],
             'main_image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
             'additional_images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
         ]);
 
+        $validated = \App\Support\PropertyDetails::normalize($validated);
         $referenceNumber = null;
 
         $propertyRequest = DB::transaction(function () use ($validated, $request, &$referenceNumber) {

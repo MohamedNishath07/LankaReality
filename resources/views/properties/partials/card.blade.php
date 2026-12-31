@@ -13,11 +13,9 @@
         </div>
         <p class="text-[#182230]/60 text-sm mb-3 line-clamp-2">{{ $property->city }}, {{ optional($property->district)->name ?? '' }}</p>
         <div class="flex flex-wrap gap-3 text-xs text-[#182230]/70 mb-3">
-            <span class="flex items-center gap-1"><i data-lucide="bed" class="w-3 h-3"></i>{{ $property->bedrooms ?? 'â€”' }} BD</span>
-            <span class="flex items-center gap-1"><i data-lucide="bath" class="w-3 h-3"></i>{{ $property->bathrooms ?? 'â€”' }} BA</span>
-            @if ($property->land_size)
-                <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-3 h-3"></i>{{ $property->land_size }} sq ft</span>
-            @endif
+            @foreach(\App\Support\PropertyDetails::values($property) as $field => $value)
+                <span class="flex items-center gap-1">{{ $value }} {{ ['bedrooms' => 'BD', 'bathrooms' => 'BA', 'land_size' => 'land', 'building_size' => 'floor'][$field] }}</span>
+            @endforeach
         </div>
         <a href="{{ route('properties.show', $property->slug) }}" class="block w-full text-center bg-primary text-white py-2.5 rounded-xl font-semibold hover:bg-primary-dark transition text-sm">View Details</a>
     </div>

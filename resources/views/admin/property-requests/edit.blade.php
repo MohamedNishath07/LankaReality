@@ -21,10 +21,6 @@
                 'district_id' => ['District', 'select', true],
                 'city' => ['City', 'text'],
                 'address' => ['Address', 'text'],
-                'bedrooms' => ['Bedrooms', 'number'],
-                'bathrooms' => ['Bathrooms', 'number'],
-                'land_size' => ['Land size', 'number'],
-                'building_size' => ['Building size', 'number'],
                 'admin_notes' => ['Admin notes', 'textarea'],
             ],
         ];
@@ -66,6 +62,9 @@
                             @endif
                         </label>
                     @endforeach
+                    @if($heading === 'Property')
+                        <x-property-details :record="$propertyRequest" />
+                    @endif
                 </div>
             </section>
         @endforeach

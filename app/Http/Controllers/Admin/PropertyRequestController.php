@@ -52,7 +52,7 @@ class PropertyRequestController extends Controller
 
     public function update(PropertyRequestUpdateRequest $request, PropertyRequest $propertyRequest)
     {
-        $propertyRequest->update($request->validated());
+        $propertyRequest->update(\App\Support\PropertyDetails::normalize($request->validated()));
 
         return redirect()->route('admin.property-requests.show', $propertyRequest)->with('success', 'Request updated.');
     }

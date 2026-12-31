@@ -45,7 +45,7 @@ class PropertyController extends Controller
 
     public function store(PropertyRequest $request)
     {
-        $data = $request->validated();
+        $data = \App\Support\PropertyDetails::normalize($request->validated());
         $data['slug'] = Str::slug($request->title) . '-' . uniqid();
         $data['reference_number'] = 'PR-' . strtoupper(Str::random(8));
         $data['user_id'] = auth()->id();
@@ -106,7 +106,7 @@ class PropertyController extends Controller
 
     public function update(PropertyUpdateRequest $request, Property $property)
     {
-        $data = $request->validated();
+        $data = \App\Support\PropertyDetails::normalize($request->validated());
         $data['is_featured'] = $request->boolean('is_featured');
         $data['purpose'] = $request->listing_type;
 

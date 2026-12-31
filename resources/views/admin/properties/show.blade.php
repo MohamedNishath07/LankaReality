@@ -26,8 +26,9 @@
             <div><span class="text-[#182230]/50">Price:</span> <strong class="text-[#159B78]">LKR {{ number_format($property->price) }}</strong></div>
             <div><span class="text-[#182230]/50">Status:</span> <strong>{{ ucfirst($property->status) }}</strong></div>
             <div><span class="text-[#182230]/50">Location:</span> <strong>{{ $property->city }}, {{ $property->district?->name }}, {{ $property->province?->name }}</strong></div>
-            <div><span class="text-[#182230]/50">Bedrooms:</span> <strong>{{ $property->bedrooms ?? '-' }}</strong></div>
-            <div><span class="text-[#182230]/50">Bathrooms:</span> <strong>{{ $property->bathrooms ?? '-' }}</strong></div>
+            @foreach(\App\Support\PropertyDetails::values($property) as $field => $value)
+                <div><span class="text-[#182230]/50">{{ \App\Support\PropertyDetails::LABELS[$field] }}:</span> <strong>{{ $value }}</strong></div>
+            @endforeach
         </div>
 
         <div>

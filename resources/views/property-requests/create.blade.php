@@ -86,14 +86,6 @@
                         <input type="number" name="price" required value="{{ old('price') }}" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-secondary outline-none @error('price') border-red-500 @enderror">
                         @error('price') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-[#182230] mb-1">Bedrooms</label>
-                        <input type="number" name="bedrooms" value="{{ old('bedrooms') }}" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-secondary outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-[#182230] mb-1">Bathrooms</label>
-                        <input type="number" name="bathrooms" value="{{ old('bathrooms') }}" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-secondary outline-none">
-                    </div>
                     <div class="md:col-span-2">
                         <label class="block text-sm font-medium text-[#182230] mb-1">Property Description <span class="text-red-500">*</span></label>
                         <textarea name="description" rows="4" required class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-secondary outline-none @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
@@ -103,14 +95,7 @@
                         <label class="block text-sm font-medium text-[#182230] mb-1">Additional Features</label>
                         <input type="text" name="additional_features" value="{{ old('additional_features') }}" placeholder="e.g. Parking, Garden, Pool" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-secondary outline-none">
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-[#182230] mb-1">Land Size (sq ft)</label>
-                        <input type="number" step="0.01" name="land_size" value="{{ old('land_size') }}" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-secondary outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-[#182230] mb-1">Building Size (sq ft)</label>
-                        <input type="number" step="0.01" name="building_size" value="{{ old('building_size') }}" class="w-full px-3 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-lg focus:ring-2 focus:ring-secondary outline-none">
-                    </div>
+                    <x-property-details />
                 </div>
             </div>
 
@@ -210,10 +195,11 @@
                 const opt = document.createElement('option');
                 opt.value = d.id;
                 opt.textContent = d.name;
-                if ({{ old('district_id') }} == d.id) opt.selected = true;
+                if (@js(old('district_id')) == d.id) opt.selected = true;
                 districtSelect.appendChild(opt);
             });
         }
     });
+    if (provinceSelect?.value) provinceSelect.dispatchEvent(new Event('change'));
 </script>
 @endsection

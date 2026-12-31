@@ -41,14 +41,9 @@
                         <p class="flex flex-wrap justify-between gap-x-3"><span>Category:</span> <span>{{ ucfirst($property->category) }}</span></p>
                         <p class="flex flex-wrap justify-between gap-x-3"><span>Purpose:</span> <span>{{ ucfirst($property->purpose) }}</span></p>
                         <p class="flex flex-wrap justify-between gap-x-3"><span>Location:</span> <span>{{ $property->city }}, {{ optional($property->district)->name }}, {{ optional($property->province)->name }}</span></p>
-                        <p class="flex flex-wrap justify-between gap-x-3"><span>Bedrooms:</span> <span>{{ $property->bedrooms ?? 'Not specified' }}</span></p>
-                        <p class="flex flex-wrap justify-between gap-x-3"><span>Bathrooms:</span> <span>{{ $property->bathrooms ?? 'Not specified' }}</span></p>
-                        @if ($property->land_size)
-                            <p class="flex flex-wrap justify-between gap-x-3"><span>Land Size:</span> <span>{{ $property->land_size }} sq ft</span></p>
-                        @endif
-                        @if ($property->building_size)
-                            <p class="flex flex-wrap justify-between gap-x-3"><span>Building Size:</span> <span>{{ $property->building_size }} sq ft</span></p>
-                        @endif
+                        @foreach(\App\Support\PropertyDetails::values($property) as $field => $value)
+                            <p class="flex flex-wrap justify-between gap-x-3"><span>{{ \App\Support\PropertyDetails::LABELS[$field] }}:</span> <span>{{ $value }}</span></p>
+                        @endforeach
                     </div>
                 </div>
 
