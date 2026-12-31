@@ -1,22 +1,25 @@
-<div class="group bg-white border border-[#EEF2F6] rounded-2xl overflow-hidden hover:shadow-xl transition shadow-sm">
-    <div class="relative h-48 overflow-hidden">
-        <img src="{{ $property->mainImage->first() ? asset('storage/' . $property->mainImage->first()->image_path) : 'https://placehold.co/400x300?text=Property' }}" alt="{{ $property->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-        @if ($property->is_featured)
-            <span class="absolute top-3 left-3 bg-secondary text-white text-xs font-bold px-2 py-1 rounded">Featured</span>
+<article class="mk-card">
+    <div class="mk-photo">
+        @if($property->mainImage->first())
+            <img loading="lazy" decoding="async" src="{{ asset('storage/'.$property->mainImage->first()->image_path) }}" alt="{{ $property->title }}">
+        @else
+            <x-marketplace-icon name="image"/>
         @endif
-        <span class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded">{{ $property->purpose === 'sale' ? 'For Sale' : 'For Rent' }}</span>
-    </div>
-    <div class="p-5">
-        <div class="flex justify-between items-start mb-2">
-            <h3 class="text-lg font-bold text-primary group-hover:text-secondary transition line-clamp-1">{{ $property->title }}</h3>
-            <span class="text-secondary font-bold">{{ $property->price_formatted }}</span>
+        <div class="mk-tags">
+            <span>{{ $property->purpose === 'sale' ? 'For Sale' : 'For Rent' }}</span>
+            @if($property->is_featured)<span>Featured</span>@endif
         </div>
-        <p class="text-[#182230]/60 text-sm mb-3 line-clamp-2">{{ $property->city }}, {{ optional($property->district)->name ?? '' }}</p>
-        <div class="flex flex-wrap gap-3 text-xs text-[#182230]/70 mb-3">
+    </div>
+    <div class="mk-card-body">
+        <strong>{{ $property->price_formatted }}</strong>
+        <h3>{{ $property->title }}</h3>
+        <p><x-marketplace-icon name="map-pin"/> {{ implode(', ', array_filter([$property->city, optional($property->district)->name])) }}</p>
+        <div class="mk-specs">
+            <span>{{ ucfirst($property->category) }}</span>
             @foreach(\App\Support\PropertyDetails::values($property) as $field => $value)
-                <span class="flex items-center gap-1">{{ $value }} {{ ['bedrooms' => 'BD', 'bathrooms' => 'BA', 'land_size' => 'land', 'building_size' => 'floor'][$field] }}</span>
+                <span>{{ $value }} {{ ['bedrooms' => 'BD', 'bathrooms' => 'BA', 'land_size' => 'land', 'building_size' => 'floor'][$field] }}</span>
             @endforeach
         </div>
-        <a href="{{ route('properties.show', $property->slug) }}" class="block w-full text-center bg-primary text-white py-2.5 rounded-xl font-semibold hover:bg-primary-dark transition text-sm">View Details</a>
+        <a href="{{ route('properties.show', $property->slug) }}" aria-label="View Details for {{ $property->title }}">View Details <x-marketplace-icon name="arrow"/></a>
     </div>
-</div>
+</article>

@@ -4,14 +4,18 @@
 @section('description', $settings['about_description'])
 
 @section('content')
-<section class="py-12 lg:py-16">
+<section class="mk-page mk-about">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-                <img src="{{ $settings['about_image'] ? asset('storage/'.$settings['about_image']) : 'https://placehold.co/600x500?text=About+Us' }}" alt="About Us" class="w-full h-auto rounded-2xl shadow-xl border border-[#EEF2F6]">
+                @if($settings['about_image'])
+                    <img class="mk-about-photo" src="{{ asset('storage/'.$settings['about_image']) }}" alt="{{ $settings['about_heading'] }}">
+                @else
+                    <div class="mk-illustration"><x-marketplace-icon name="apartment"/></div>
+                @endif
             </div>
             <div>
-                <h2 class="text-3xl lg:text-4xl font-bold text-primary mb-6">{{ $settings['about_heading'] }}</h2>
+                <h1 class="text-3xl lg:text-4xl font-bold text-primary mb-6">{{ $settings['about_heading'] }}</h1>
                 <p class="text-[#182230]/80 text-lg whitespace-pre-line leading-relaxed mb-6">
                     {{ $settings['about_body'] }}
                 </p>

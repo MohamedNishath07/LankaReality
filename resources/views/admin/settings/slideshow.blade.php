@@ -8,14 +8,14 @@
         <label class="flex items-center gap-2">
             <input type="hidden" name="slides[enabled]" value="0">
             <input type="checkbox" name="slides[enabled]" value="1" @checked(old('slides.enabled', $slides['enabled']))>
-            Show above property search
+            Show slideshow on homepage
         </label>
         <label>Change every
             <input class="w-20 rounded-lg border p-2" type="number" name="slides[seconds]" min="3" max="30" required value="{{ old('slides.seconds', $slides['seconds']) }}">
             seconds
         </label>
     </div>
-    <p class="text-sm text-gray-600">Use wide banners (keep key text centered). Up to 10 images. JPG, PNG or WebP, 2 MB each.</p>
+    <p class="text-sm text-gray-600">Use wide banners (keep key text centered). Up to 10 images. JPG, PNG or WebP, 5 MB each.</p>
     @foreach($slides['images'] as $id => $path)
         <div data-slide-row class="flex flex-wrap items-center gap-4 border-t pt-4 text-sm">
             <input type="hidden" name="slides[order][]" value="{{ $id }}">
@@ -49,8 +49,16 @@
         };
     });
     const bannerInput = document.querySelector('input[name="slides[add][]"]');
-    bannerInput.form.addEventListener('submit', event => {
-        const files = [...bannerInput.form.querySelectorAll('input[type=file]')].flatMap(input => [...input.files]);
+    const uploadForm = bannerInput.form;
+    uploadForm.addEventListener('change', event => {
+        const input = event.target;
+        if (input.type !== 'file') return;
+        const large = [...input.files].find(file => file.size > 5 * 1024 * 1024);
+        input.setCustomValidity(large ? large.name + ' exceeds the 5 MB limit. Choose a smaller image.' : '');
+        if (large) input.reportValidity();
+    });
+    uploadForm.addEventListener('submit', event => {
+        const files = [...uploadForm.querySelectorAll('input[type=file]')].flatMap(input => [...input.files]);
         if (files.reduce((sum, file) => sum + file.size, 0) > 7 * 1024 * 1024) {
             event.preventDefault();
             alert('Upload at most 7 MB per save. Save smaller batches to add more images.');

@@ -12,9 +12,25 @@ class SettingRequest extends FormRequest
         return true;
     }
 
+    public function attributes(): array
+    {
+        return [
+            'slides.add.*' => 'new slideshow image',
+            'slides.replace.*' => 'replacement slideshow image',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'uploaded' => 'The :attribute could not be uploaded. Use a JPG, PNG or WebP file no larger than 5 MB.',
+        ];
+    }
+
     public function rules(): array
     {
-        $image = ['file', 'image', 'mimes:jpeg,png,webp', 'max:2048'];
+        // Empty multipart slots are null when a file input is left unchanged.
+        $image = ['nullable', 'file', 'image', 'mimes:jpeg,png,webp', 'max:5120'];
 
         return [
             'slides' => ['sometimes', 'array:enabled,seconds,add,replace,remove,order'],

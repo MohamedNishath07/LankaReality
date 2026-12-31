@@ -5,14 +5,17 @@
 @section('content')
 <div class="max-w-6xl">
     <h1 class="text-2xl font-bold text-[#142B45] mb-6">Homepage Management</h1>
-    <p class="text-[#182230]/60 mb-6">Lower numbers appear first. The slideshow appears above property search. Manage it in Website Settings.</p>
+    <p class="text-[#182230]/60 mb-6">Lower numbers appear first. Manage the slideshow in Website Settings.</p>
 
     <form method="POST" action="{{ route('admin.homepage.update') }}" enctype="multipart/form-data" class="space-y-8">
         @csrf @method('PUT')
+        <label class="ad-jump">Jump to section
+            <select data-admin-jump><option value="">Choose a section</option></select>
+        </label>
 
         @foreach($sections as $section)
             <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-6">
-                <div class="flex items-center justify-between mb-6">
+                <div class="ad-section-head flex items-center justify-between mb-6">
                     <div>
                         <h3 class="font-semibold text-[#142B45] capitalize">{{ str_replace('_', ' ', $section->name) }}</h3>
                         <p class="text-xs text-[#182230]/50 mt-1">Section key: {{ $section->name }}</p>
@@ -24,7 +27,7 @@
                     </label>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="ad-section-fields grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <!-- Image Upload (hero only) -->
                     @if($section->name === 'hero')
                     <div class="space-y-4">
@@ -37,12 +40,13 @@
                             @endif
                         </div>
                         <input type="file" name="section_image_{{ $section->id }}" accept="image/jpeg,image/png,image/webp" class="w-full px-4 py-3 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
+                        <p class="text-xs text-[#182230]/50">JPG, PNG or WebP up to 5 MB.</p>
                         @if($section->image_path)
                             <p class="text-xs text-[#182230]/45">Current image will be replaced when you upload a new one.</p>
                         @endif
                         @include('admin.settings.fields', ['fields' => config('site_content.homepage.hero')])
                     </div>
-                    @else
+                    @elseif(config("site_content.homepage.$section->name"))
                     <div class="space-y-4">
                         @include('admin.settings.fields', ['fields' => config("site_content.homepage.$section->name", [])])
                     </div>

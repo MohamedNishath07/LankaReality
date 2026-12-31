@@ -73,6 +73,9 @@ class SettingController extends Controller
         $images = array_replace(array_intersect_key($order, $images), $images);
 
         foreach ($request->file('slides.add', []) as $file) {
+            if ($file === null) {
+                continue;
+            }
             $images[(string) Str::uuid()] = $store($file);
         }
         if (count($images) > 10) {

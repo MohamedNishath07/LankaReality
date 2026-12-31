@@ -49,6 +49,25 @@ class SiteContentTest extends TestCase
         $this->assertEquals(4, WebsiteSetting::get('featured_count'));
     }
 
+    public function test_homepage_hero_image_upload_limit_is_5mb(): void
+    {
+        $disk = Storage::fake('public');
+        $this->seed(HomepageSectionSeeder::class);
+        $this->actingAs($this->admin());
+        $hero = HomepageSection::where('name', 'hero')->firstOrFail();
+        $field = 'section_image_'.$hero->id;
+        $sections = ['sections' => [$hero->id => ['title' => $hero->title]]];
+
+        $this->put('/admin/homepage', $sections + [
+            $field => UploadedFile::fake()->image('five-mb-hero.png')->size(5120),
+        ])->assertSessionHasNoErrors();
+        $disk->assertExists($hero->fresh()->image_path);
+
+        $this->put('/admin/homepage', $sections + [
+            $field => UploadedFile::fake()->image('over-five-mb-hero.png')->size(5121),
+        ])->assertSessionHasErrors($field);
+    }
+
     public function test_website_branding_links_seo_and_slide_order(): void
     {
         $disk = Storage::fake('public');

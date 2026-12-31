@@ -4,10 +4,10 @@
 
 @section('content')
 <h1 class="text-2xl font-bold text-[#142B45] mb-6">Customer Messages</h1>
-<div class="flex gap-4 mb-4 text-sm">
-    <a href="{{ route('admin.inquiries.index') }}">All messages</a>
-    <a href="?status=unread">Unread</a>
-    <a href="?status=read">Read</a>
+<div class="ad-tabs">
+    <a href="{{ route('admin.inquiries.index') }}" @if(!request('status')) aria-current="page" @endif>All messages</a>
+    <a href="?status=unread" @if(request('status') === 'unread') aria-current="page" @endif>Unread</a>
+    <a href="?status=read" @if(request('status') === 'read') aria-current="page" @endif>Read</a>
 </div>
 
 <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] overflow-x-auto">

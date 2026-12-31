@@ -32,7 +32,7 @@ class SiteContent
         $rules = [];
         foreach (self::fields($editor) as $key => $field) {
             $rules[$key] = match ($field[2] ?? 'text') {
-                'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+                'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
                 'number' => ['sometimes', 'required', 'integer', 'between:1,24'],
                 'url' => ['sometimes', 'required', 'string', 'max:2048', 'regex:~\A(?:/(?!/)|https?://[^/\s]+)[^\s\\\\]*\z~i'],
                 'label' => ['nullable', 'string', 'max:30'],

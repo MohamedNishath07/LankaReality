@@ -10,7 +10,7 @@
             <p class="text-[#182230]/60 mt-1">Manage your account details and security.</p>
         </div>
         <span class="inline-flex items-center gap-2 self-start md:self-auto px-3 py-1.5 rounded-full bg-[#EEF2F6] text-[#182230]/70 text-xs font-semibold">
-            <i data-lucide="shield-check" class="w-4 h-4 text-[#159B78]"></i>
+            @include('admin.partials.icon', ['symbol' => 'shield-check'])
             Signed in as {{ $user->role === 'admin' ? 'Administrator' : ucfirst($user->role) }}
         </span>
     </div>
@@ -36,17 +36,17 @@
 
                     <div class="flex flex-wrap justify-center gap-2 mt-3">
                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
-                            <i data-lucide="shield" class="w-3 h-3"></i>
+                            @include('admin.partials.icon', ['symbol' => 'shield'])
                             {{ $user->role === 'admin' ? 'Administrator' : ucfirst($user->role) }}
                         </span>
                         @if(!empty($user->email_verified_at))
                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">
-                                <i data-lucide="check-check" class="w-3 h-3"></i>
+                                @include('admin.partials.icon', ['symbol' => 'check-check'])
                                 Email verified
                             </span>
                         @else
                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">
-                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                @include('admin.partials.icon', ['symbol' => 'clock'])
                                 Email unverified
                             </span>
                         @endif
@@ -191,6 +191,8 @@
         const activate = (tab) => {
             tabs.forEach((t) => {
                 const active = t === tab;
+                t.setAttribute('aria-selected', String(active));
+                t.tabIndex = active ? 0 : -1;
                 t.classList.toggle('border-[#159B78]', active);
                 t.classList.toggle('text-[#142B45]', active);
                 t.classList.toggle('border-transparent', !active);
@@ -202,7 +204,25 @@
             });
         };
 
-        tabs.forEach((tab) => tab.addEventListener('click', () => activate(tab)));
+        tabs.forEach((tab, index) => {
+            const panel = document.querySelector('[data-panel="' + tab.dataset.tab + '"]');
+            tab.id = 'tab-' + tab.dataset.tab;
+            panel.id = 'panel-' + tab.dataset.tab;
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-controls', panel.id);
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', tab.id);
+            tab.addEventListener('click', () => activate(tab));
+            tab.addEventListener('keydown', event => {
+                if (!['ArrowRight','ArrowLeft'].includes(event.key)) return;
+                event.preventDefault();
+                const step = event.key === 'ArrowRight' ? 1 : -1;
+                const next = tabs[(index + step + tabs.length) % tabs.length];
+                activate(next);
+                next.focus();
+            });
+        });
+        activate([...tabs].find(t => !document.getElementById(t.getAttribute('aria-controls')).hidden) || tabs[0]);
     });
 </script>
 @endsection

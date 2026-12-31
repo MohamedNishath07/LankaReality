@@ -8,8 +8,8 @@
 
 <x-admin-card class="mb-6">
     <form method="GET" class="p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search title, seller, ref..." class="px-4 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
-        <select name="status" class="px-4 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
+        <input type="text" name="search" aria-label="Search" value="{{ request('search') }}" placeholder="Search title, seller, ref..." class="px-4 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
+        <select name="status" aria-label="Status" class="px-4 py-2.5 bg-[#F8FAFC] border border-[#EEF2F6] rounded-xl focus:ring-2 focus:ring-[#159B78] outline-none">
             <option value="">All Status</option>
             @foreach(['pending','approved','rejected'] as $s)
                 <option value="{{ $s }}" {{ request('status') === $s ? 'selected' : '' }}>{{ ucfirst($s) }}</option>

@@ -3,7 +3,7 @@
     $primaryColor = $settings['primary_color'] ?? '#142B45';
     $secondaryColor = $settings['secondary_color'] ?? '#159B78';
 @endphp
-<section class="bg-[#142B45] text-white py-10 sm:py-16 lg:py-24 overflow-hidden">
+<section class="mk-hero bg-[#142B45] text-white py-10 sm:py-16 lg:py-24 overflow-hidden">
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid md:grid-cols-2 gap-12 items-center">
             <div>
@@ -20,9 +20,9 @@
             </div>
             <div class="relative h-60 sm:h-80 lg:h-96 rounded-3xl overflow-hidden shadow-2xl border border-white/10">
                 @if($section->image_path)
-                    <img src="{{ asset('storage/' . $section->image_path) }}" alt="{{ $section->title }}" class="w-full h-full object-cover">
+                    <img loading="lazy" decoding="async" src="{{ asset('storage/' . $section->image_path) }}" alt="{{ $section->title }}" class="w-full h-full object-cover">
                 @else
-                    <img src="https://placehold.co/800x800?text=Premium+Property" alt="Hero Property" class="w-full h-full object-cover">
+                    <div class="mk-illustration"><x-marketplace-icon name="house"/></div>
                 @endif
                 <div class="absolute inset-0 bg-gradient-to-t from-[#142B45]/90 to-transparent flex items-end p-8">
                     <div>

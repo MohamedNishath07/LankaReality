@@ -25,6 +25,9 @@
 
     <form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf @method('PUT')
+        <label class="ad-jump">Jump to section
+            <select data-admin-jump><option value="">Choose a section</option></select>
+        </label>
 
         @include('admin.settings.slideshow')
         @include('admin.settings.groups', ['editor' => 'website'])

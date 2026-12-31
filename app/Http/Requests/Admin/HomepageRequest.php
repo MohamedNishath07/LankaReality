@@ -13,6 +13,18 @@ class HomepageRequest extends FormRequest
         return true;
     }
 
+    public function attributes(): array
+    {
+        return ['section_image_*' => 'homepage hero image'];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'uploaded' => 'The :attribute could not be uploaded. Use a JPG, PNG or WebP file no larger than 5 MB.',
+        ];
+    }
+
     public function rules(): array
     {
         $rules = [
@@ -25,7 +37,7 @@ class HomepageRequest extends FormRequest
             'sections.*.sort_order' => ['nullable', 'integer', 'between:0,255'],
         ];
         foreach (HomepageSection::where('name', 'hero')->pluck('id') as $id) {
-            $rules["section_image_{$id}"] = ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:2048'];
+            $rules["section_image_{$id}"] = ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:5120'];
         }
 
         return $rules;
