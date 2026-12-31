@@ -22,10 +22,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('*', function ($view) {
+            // Included views inherit the parent settings.
+            if (isset($view->getData()['siteSettings'])) {
+                return;
+            }
             try {
                 $view->with('siteSettings', WebsiteSetting::allSettings());
             } catch (\Exception $e) {
-                $view->with('settings', []);
+                $view->with('siteSettings', \App\Support\SiteContent::defaults());
             }
         });
     }

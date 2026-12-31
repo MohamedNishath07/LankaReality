@@ -14,8 +14,8 @@
                     {{ $section->description ?? 'Premium real estate marketplace. Discover homes, apartments, land, and commercial properties across all provinces.' }}
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="{{ route('properties.index') }}" class="inline-block bg-[#159B78] hover:bg-[#128a6a] text-white px-8 py-4 rounded-xl font-semibold text-lg transition shadow-lg">Search Properties</a>
-                    <a href="{{ route('property-requests.create') }}" class="inline-block border border-[#159B78] text-[#159B78] hover:bg-[#159B78] hover:text-white px-8 py-4 rounded-xl font-semibold text-lg transition">List Your Property</a>
+                    <a href="{{ $settings['hero_search_url'] }}" class="inline-block bg-[#159B78] hover:bg-[#128a6a] text-white px-8 py-4 rounded-xl font-semibold text-lg transition shadow-lg">{{ $settings['hero_search_label'] }}</a>
+                    <a href="{{ $settings['hero_list_url'] }}" class="inline-block border border-[#159B78] text-[#159B78] hover:bg-[#159B78] hover:text-white px-8 py-4 rounded-xl font-semibold text-lg transition">{{ $settings['hero_list_label'] }}</a>
                 </div>
             </div>
             <div class="relative h-80 lg:h-96 rounded-3xl overflow-hidden shadow-2xl border border-white/10">
@@ -26,7 +26,7 @@
                 @endif
                 <div class="absolute inset-0 bg-gradient-to-t from-[#142B45]/90 to-transparent flex items-end p-8">
                     <div>
-                        <h3 class="text-2xl font-bold text-white mb-1">{{ $section->content ?? 'Luxury Apartment, Colombo' }}</h3>
+                        <h3 class="text-2xl font-bold text-white mb-1">{{ $settings['hero_caption'] }}</h3>
                         <p class="text-secondary font-semibold">{{ $settings['contact_phone'] ?? '+94770000000' }}</p>
                     </div>
                 </div>

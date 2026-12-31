@@ -36,6 +36,6 @@ class WebsiteSetting extends Model
 
     public static function allSettings(): array
     {
-        return self::where('key', '!=', self::SLIDESHOW)->pluck('value', 'key')->toArray();
+        return self::where('key', '!=', self::SLIDESHOW)->pluck('value', 'key')->toArray() + \App\Support\SiteContent::defaults();
     }
 }

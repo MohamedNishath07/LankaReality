@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Support\SiteContent;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SettingRequest extends FormRequest
@@ -14,8 +15,9 @@ class SettingRequest extends FormRequest
     public function rules(): array
     {
         $image = ['file', 'image', 'mimes:jpeg,png,webp', 'max:2048'];
+
         return [
-            'slides' => ['sometimes', 'array:enabled,seconds,add,replace,remove'],
+            'slides' => ['sometimes', 'array:enabled,seconds,add,replace,remove,order'],
             'slides.enabled' => ['required_with:slides', 'boolean'],
             'slides.seconds' => ['required_with:slides', 'integer', 'between:3,30'],
             'slides.add' => ['array', 'max:10'],
@@ -37,8 +39,10 @@ class SettingRequest extends FormRequest
             'linkedin_link' => ['nullable', 'string', 'max:2048', 'regex:/\A(?:#|https?:\/\/\S+)\z/i'],
             'footer_description' => ['nullable', 'string'],
             'copyright_text' => ['nullable', 'string'],
-            'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
-            'favicon' => ['nullable', 'image', 'mimes:ico,png,jpg,jpeg', 'max:5120'],
+            'slides.order' => ['array', 'max:10'],
+            'slides.order.*' => ['string', 'distinct'],
+            ...SiteContent::rules('website'),
+            ...SiteContent::rules('slideshow'),
         ];
     }
 }

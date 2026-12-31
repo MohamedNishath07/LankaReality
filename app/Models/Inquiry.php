@@ -15,6 +15,7 @@ class Inquiry extends Model
         'customer_name',
         'customer_email',
         'customer_phone',
+        'subject',
         'message',
         'is_read',
     ];

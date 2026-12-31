@@ -24,10 +24,11 @@
             <div>
                 <h4 class="text-white font-semibold mb-6">Quick Links</h4>
                 <ul class="space-y-3 text-sm">
-                    <li><a href="{{ route('home') }}" class="text-secondary hover:text-white transition">Home</a></li>
-                    <li><a href="{{ route('properties.index') }}" class="text-secondary hover:text-white transition">Properties</a></li>
-                    <li><a href="{{ route('pages.about') }}" class="text-secondary hover:text-white transition">About</a></li>
-                    <li><a href="{{ route('pages.contact') }}" class="text-secondary hover:text-white transition">Contact</a></li>
+                    @for($slot = 1; $slot <= 4; $slot++)
+                        @if($settings["quick_links_{$slot}_label"])
+                            <li><a href="{{ $settings["quick_links_{$slot}_url"] }}" class="text-secondary hover:text-white transition">{{ $settings["quick_links_{$slot}_label"] }}</a></li>
+                        @endif
+                    @endfor
                 </ul>
             </div>
 

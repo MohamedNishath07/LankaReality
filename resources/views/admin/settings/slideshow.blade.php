@@ -1,13 +1,9 @@
 @if($errors->any())
-    <div role="alert" class="rounded-xl bg-red-50 p-4 text-red-700">
-        @foreach($errors->all() as $message)
-            <p>{{ $message }}</p>
-        @endforeach
-        <p>Please reselect any files before saving again.</p>
-    </div>
+    <p>Please reselect any files before saving again.</p>
 @endif
 <section class="rounded-2xl bg-white p-6 shadow-sm space-y-5">
     <h2 class="text-lg font-bold text-[#142B45]">Advertisement slideshow</h2>
+    @include('admin.settings.fields', ['fields' => config('site_content.slideshow.offers')])
     <div class="flex flex-wrap items-center justify-between gap-4 text-sm">
         <label class="flex items-center gap-2">
             <input type="hidden" name="slides[enabled]" value="0">
@@ -19,11 +15,16 @@
             seconds
         </label>
     </div>
-    <p class="text-sm text-gray-600">Use wide banners (1600 ? 400 recommended). Up to 10 images in upload order. JPG, PNG or WebP, 2 MB each.</p>
+    <p class="text-sm text-gray-600">Use wide banners (keep key text centered). Up to 10 images. JPG, PNG or WebP, 2 MB each.</p>
     @foreach($slides['images'] as $id => $path)
-        <div class="flex flex-wrap items-center gap-4 border-t pt-4 text-sm">
+        <div data-slide-row class="flex flex-wrap items-center gap-4 border-t pt-4 text-sm">
+            <input type="hidden" name="slides[order][]" value="{{ $id }}">
+            <div class="flex gap-2">
+                <button type="button" data-shift="-1" class="rounded-lg border p-2">Move up</button>
+                <button type="button" data-shift="1" class="rounded-lg border p-2">Move down</button>
+            </div>
             <img class="w-40 rounded-lg" src="{{ asset('storage/'.$path) }}" alt="Slide {{ $loop->iteration }}">
-            <label class="min-w-0 flex-1">Replace slide {{ $loop->iteration }}
+            <label class="min-w-0 flex-1">Replace image
                 <input class="block w-full mt-2" type="file" name="slides[replace][{{ $id }}]" accept="image/jpeg,image/png,image/webp">
             </label>
             <label class="text-red-700">
@@ -36,6 +37,17 @@
     </label>
 </section>
 <script>
+    document.querySelectorAll('[data-shift]').forEach(button => {
+        button.onclick = () => {
+            const row = button.closest('[data-slide-row]');
+            const up = button.dataset.shift === '-1';
+            const sibling = up ? row.previousElementSibling : row.nextElementSibling;
+            if (!sibling?.matches('[data-slide-row]')) return;
+            if (up) sibling.before(row);
+            else sibling.after(row);
+            button.focus();
+        };
+    });
     const bannerInput = document.querySelector('input[name="slides[add][]"]');
     bannerInput.form.addEventListener('submit', event => {
         const files = [...bannerInput.form.querySelectorAll('input[type=file]')].flatMap(input => [...input.files]);

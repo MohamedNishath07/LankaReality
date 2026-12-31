@@ -6,16 +6,11 @@
             <p class="text-[#182230]/70">{{ $section->description ?? 'Browse properties by type' }}</p>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            @foreach ([
-                'land' => 'Land',
-                'house' => 'House',
-                'apartment' => 'Apartment',
-                'commercial' => 'Commercial Property',
-                'other' => 'Other Property',
-            ] as $key => $label)
+            @foreach (['land', 'house', 'apartment', 'commercial', 'other'] as $key)
+                @continue(empty($settings['category_'.$key]))
                 <a href="{{ route('properties.index', ['category' => $key]) }}" class="group block p-6 bg-white border border-[#EEF2F6] rounded-2xl text-center hover:border-secondary hover:shadow-md transition">
                     <i-data-lucide="{{ $key === 'house' ? 'home' : ($key === 'apartment' ? 'building' : ($key === 'land' ? 'landmark' : ($key === 'commercial' ? 'store' : 'package'))) }}" class="w-10 h-10 mx-auto mb-3 text-secondary group-hover:text-secondary-dark transition"></i-data-lucide>
-                    <span class="font-semibold text-[#182230]">{{ $label }}</span>
+                    <span class="font-semibold text-[#182230]">{{ $settings['category_'.$key] }}</span>
                 </a>
             @endforeach
         </div>

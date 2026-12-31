@@ -30,6 +30,8 @@ Route::post('/property/{property}/inquiry', [InquiryController::class, 'store'])
 Route::get('/about', [PageController::class, 'about'])->name('pages.about');
 Route::get('/contact', [PageController::class, 'contact'])->name('pages.contact');
 
+Route::post('/contact', [InquiryController::class, 'contact'])->middleware('throttle:5,1')->name('pages.contact.store');
+
 Route::get('/api/districts/{province}', function ($provinceId) {
     return \App\Models\District::where('province_id', $provinceId)->orderBy('name')->get(['id', 'name']);
 });
@@ -78,6 +80,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage.index');
         Route::put('/homepage', [HomepageController::class, 'update'])->name('homepage.update');
 
+        Route::get('/pages', [SettingController::class, 'pages'])->name('pages.index');
+        Route::put('/pages', [SettingController::class, 'updatePages'])->name('pages.update');
+
         // Website Settings
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
@@ -85,6 +90,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Customer Messages (Inquiries)
         Route::get('/inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');
         Route::get('/inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->name('inquiries.show');
+        Route::patch('/inquiries/{inquiry}/unread', [AdminInquiryController::class, 'unread'])->name('inquiries.unread');
         Route::delete('/inquiries/{inquiry}', [AdminInquiryController::class, 'destroy'])->name('inquiries.destroy');
 
         // Location Management

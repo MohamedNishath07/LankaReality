@@ -12,8 +12,8 @@ class InquiryController extends Controller
     {
         $query = Inquiry::with('property')->latest();
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        if (in_array($request->status, ['read', 'unread'], true)) {
+            $query->where('is_read', $request->status === 'read');
         }
 
         $inquiries = $query->paginate(15)->withQueryString();
@@ -26,6 +26,13 @@ class InquiryController extends Controller
         $inquiry->update(['is_read' => true]);
 
         return view('admin.inquiries.show', compact('inquiry'));
+    }
+
+    public function unread(Inquiry $inquiry)
+    {
+        $inquiry->update(['is_read' => false]);
+
+        return redirect()->route('admin.inquiries.index')->with('success', 'Message marked unread.');
     }
 
     public function destroy(Inquiry $inquiry)

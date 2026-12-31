@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SettingRequest;
 use App\Models\WebsiteSetting;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use App\Support\SiteContent;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class SettingController extends Controller
 {
@@ -14,7 +16,7 @@ class SettingController extends Controller
     {
         $slides = WebsiteSetting::slideshow();
         $grouped = [];
-        foreach (WebsiteSetting::where('key', '!=', WebsiteSetting::SLIDESHOW)->orderBy('group')->orderBy('key')->get() as $setting) {
+        foreach (WebsiteSetting::whereNotIn('key', [WebsiteSetting::SLIDESHOW, ...array_keys(SiteContent::defaults())])->orderBy('group')->orderBy('key')->get() as $setting) {
             $grouped[$setting->group][] = $setting;
         }
         $settings = collect($grouped)->map(fn ($items) => collect($items));
@@ -24,20 +26,18 @@ class SettingController extends Controller
 
     public function update(SettingRequest $request)
     {
-        $uploaded = [];
-        $obsolete = [];
-        try {
-            DB::transaction(function () use ($request, &$uploaded, &$obsolete) {
-                if ($request->has('slides')) {
-                    $this->saveSlides($request, $uploaded, $obsolete);
+        SiteContent::transaction(function (&$uploaded, &$obsolete) use ($request) {
+            if ($request->has('slides')) {
+                $this->saveSlides($request, $uploaded, $obsolete);
+            }
+            SiteContent::save('website', $request, $uploaded, $obsolete);
+            SiteContent::save('slideshow', $request, $uploaded, $obsolete);
+            foreach ($request->safe()->except(['slides', ...array_keys(SiteContent::defaults())]) as $key => $value) {
+                if (! str_starts_with($key, 'remove_')) {
+                    WebsiteSetting::set($key, $value);
                 }
-                $this->saveSettings($request);
-            });
-        } catch (\Throwable $error) {
-            Storage::disk('public')->delete($uploaded);
-            throw $error;
-        }
-        Storage::disk('public')->delete($obsolete);
+            }
+        });
 
         return redirect()->route('admin.settings.index')->with('success', 'Settings updated successfully.');
     }
@@ -52,8 +52,9 @@ class SettingController extends Controller
         $store = function ($file) use (&$uploaded) {
             $path = $file->store('slideshow', 'public');
             if (! $path) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['slides' => 'Image upload failed. Please try again.']);
+                throw ValidationException::withMessages(['slides' => 'Image upload failed. Please try again.']);
             }
+
             return $uploaded[] = $path;
         };
 
@@ -67,11 +68,15 @@ class SettingController extends Controller
             }
             $obsolete[] = $path;
         }
+        // Reorder existing IDs only. Preserve slides added by another editor.
+        $order = array_flip($request->input('slides.order', []));
+        $images = array_replace(array_intersect_key($order, $images), $images);
+
         foreach ($request->file('slides.add', []) as $file) {
-            $images[(string) \Illuminate\Support\Str::uuid()] = $store($file);
+            $images[(string) Str::uuid()] = $store($file);
         }
         if (count($images) > 10) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['slides' => 'Keep up to 10 slides. Remove some before adding more.']);
+            throw ValidationException::withMessages(['slides' => 'Keep up to 10 slides. Remove some before adding more.']);
         }
         $setting->update(['value' => json_encode([
             'enabled' => $request->boolean('slides.enabled'),
@@ -80,23 +85,18 @@ class SettingController extends Controller
         ], JSON_THROW_ON_ERROR)]);
     }
 
-    private function saveSettings(SettingRequest $request): void
+    public function pages()
     {
-        foreach ($request->except('_token', '_method', 'slides', WebsiteSetting::SLIDESHOW) as $key => $value) {
-            $setting = WebsiteSetting::where('key', $key)->first();
-            if (! $setting) {
-                continue;
-            }
+        return view('admin.settings.pages');
+    }
 
-            if ($setting->type === 'image' && $request->hasFile($key)) {
-                if ($setting->value) {
-                    Storage::disk('public')->delete($setting->value);
-                }
-                $value = $request->file($key)->store('settings', 'public');
-            }
+    public function updatePages(Request $request)
+    {
+        $request->validate(SiteContent::rules('pages'));
+        SiteContent::transaction(function (&$uploaded, &$obsolete) use ($request) {
+            SiteContent::save('pages', $request, $uploaded, $obsolete);
+        });
 
-            $setting->update(['value' => $value]);
-        }
-
+        return redirect()->route('admin.pages.index')->with('success', 'Pages updated.');
     }
 }

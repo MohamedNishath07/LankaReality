@@ -15,19 +15,19 @@ class HomeController extends Controller
         $settings = WebsiteSetting::allSettings();
         $slides = WebsiteSetting::slideshow();
 
-        $sections = HomepageSection::visible()->get();
+        $sections = HomepageSection::visible()->orderBy('id')->get();
 
         $featuredProperties = Property::published()
             ->featured()
             ->with(['images', 'province', 'district'])
             ->latest()
-            ->take(8)
+            ->take((int) $settings['featured_count'])
             ->get();
 
         $latestProperties = Property::published()
             ->with(['images', 'province', 'district'])
             ->latest()
-            ->take(8)
+            ->take((int) $settings['latest_count'])
             ->get();
 
         $provinces = Province::with('districts')->get();

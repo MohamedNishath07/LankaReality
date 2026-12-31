@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $settings['website_name'] ?? 'LankaRealty' }} - Admin</title>
+    <title>{{ $siteSettings['website_name'] ?? 'LankaRealty' }} - Admin</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -19,9 +19,9 @@
         <div class="flex h-16 flex-shrink-0 items-center justify-between gap-3 border-b border-[#1e3a5f] px-5">
             <div class="flex min-w-0 items-center gap-3">
                 <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#159B78] text-sm font-bold text-white">
-                    {{ strtoupper(substr($settings['website_name'] ?? 'LR', 0, 2)) }}
+                    {{ strtoupper(substr($siteSettings['website_name'] ?? 'LR', 0, 2)) }}
                 </div>
-                <span class="truncate text-lg font-bold tracking-tight text-white">{{ $settings['website_name'] ?? 'LankaRealty' }}</span>
+                <span class="truncate text-lg font-bold tracking-tight text-white">{{ $siteSettings['website_name'] ?? 'LankaRealty' }}</span>
             </div>
             <button type="button" id="admin-menu-toggle" aria-controls="admin-sidebar-nav" aria-expanded="false" aria-label="Open navigation menu"
                 class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-white transition hover:bg-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#159B78] lg:hidden">
@@ -54,6 +54,10 @@
                 <span>Homepage Management</span>
             </a>
 
+            <a href="{{ route('admin.pages.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#EEF2F6] hover:bg-[#1e3a5f] hover:text-white transition font-medium {{ request()->routeIs('admin.pages.*') ? 'bg-[#1e3a5f] text-white' : '' }}">
+                <i data-lucide="file-text" class="w-5 h-5 flex-shrink-0"></i>
+                <span>Page Management</span>
+            </a>
             <a href="{{ route('admin.settings.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#EEF2F6] hover:bg-[#1e3a5f] hover:text-white transition font-medium {{ request()->routeIs('admin.settings.*') ? 'bg-[#1e3a5f] text-white' : '' }}">
                 <i data-lucide="settings" class="w-5 h-5 flex-shrink-0"></i>
                 <span>Website Settings</span>

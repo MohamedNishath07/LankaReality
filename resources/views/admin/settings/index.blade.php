@@ -27,6 +27,7 @@
         @csrf @method('PUT')
 
         @include('admin.settings.slideshow')
+        @include('admin.settings.groups', ['editor' => 'website'])
         @foreach($settings as $group => $items)
             <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-6">
                 <h3 class="font-semibold text-[#142B45] mb-4 capitalize">{{ str_replace('_', ' ', $group) }}</h3>
@@ -84,7 +85,9 @@
             </div>
         @endforeach
 
+        <div class="sticky bottom-0 bg-white p-3 border rounded-xl">
         <button type="submit" class="ml-auto block bg-[#142B45] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#0e2034] transition">Save Changes</button>
+        </div>
     </form>
 
     <script>

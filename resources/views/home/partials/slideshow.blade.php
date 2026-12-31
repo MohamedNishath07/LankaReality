@@ -62,14 +62,18 @@
     }
     #homepage-ads .ad-dots [aria-current]::before { opacity: 1; transform: scale(1.4); }
 </style>
+@if(filled($settings['offers_heading']))
 <h2 id="homepage-ads-title" class="text-center text-3xl font-bold text-primary"
     style="margin: clamp(16px, 3vw, 32px) 16px 0; font-size: clamp(1.5rem, 4vw, 1.875rem)">
-    Exclusive Property Offers
+    {{ $settings['offers_heading'] }}
 </h2>
+@endif
+@if(filled($settings['offers_subheading']))
 <p class="text-center text-[#182230]/70" style="margin: 8px 16px clamp(12px, 2vw, 24px)">
-    Explore special offers on homes and land across Sri Lanka.
+    {{ $settings['offers_subheading'] }}
 </p>
-<section id="homepage-ads" aria-labelledby="homepage-ads-title" aria-roledescription="carousel">
+@endif
+<section id="homepage-ads" aria-label="{{ $settings['offers_heading'] ?: 'Advertisements' }}" aria-roledescription="carousel">
     @foreach($slides['images'] as $path)
         <img src="{{ asset('storage/'.$path) }}" alt="Advertisement {{ $loop->iteration }} of {{ $loop->count }}"
              @if(!$loop->first) hidden @endif>

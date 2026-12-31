@@ -10,6 +10,32 @@ use Illuminate\Http\Request;
 
 class InquiryController extends Controller
 {
+    public function contact(Request $request)
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'subject' => ['nullable', 'string', 'max:255'],
+            'message' => ['required', 'string', 'max:5000'],
+        ]);
+
+        $inquiry = Inquiry::create([
+            'customer_name' => $data['name'],
+            'customer_email' => $data['email'],
+            'subject' => $data['subject'] ?? null,
+            'message' => $data['message'],
+        ]);
+
+        AdminNotifier::notifyAdmins(
+            'inquiry',
+            'New contact message',
+            $inquiry->customer_name.' sent a general message.',
+            route('admin.inquiries.show', $inquiry)
+        );
+
+        return redirect()->route('pages.contact')->with('success', 'Thank you. We received your message.');
+    }
+
     public function store(Request $request, Property $property)
     {
         $validated = $request->validate([
