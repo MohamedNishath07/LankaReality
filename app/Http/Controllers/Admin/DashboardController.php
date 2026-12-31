@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Advertisement;
 use App\Models\Inquiry;
 use App\Models\Property;
 use App\Models\PropertyRequest;

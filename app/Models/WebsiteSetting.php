@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Cache;
 
 class WebsiteSetting extends Model
 {
@@ -27,8 +26,16 @@ class WebsiteSetting extends Model
         self::updateOrCreate(['key' => $key], ['value' => $value]);
     }
 
+    public const SLIDESHOW = 'homepage_slideshow';
+
+    public static function slideshow(): array
+    {
+        return json_decode(self::get(self::SLIDESHOW, '{}'), true, flags: JSON_THROW_ON_ERROR)
+            + ['enabled' => true, 'seconds' => 5, 'images' => []];
+    }
+
     public static function allSettings(): array
     {
-        return self::pluck('value', 'key')->toArray();
+        return self::where('key', '!=', self::SLIDESHOW)->pluck('value', 'key')->toArray();
     }
 }

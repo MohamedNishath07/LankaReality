@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 namespace Database\Seeders;
 
@@ -33,4 +33,5 @@ class WebsiteSettingSeeder extends Seeder
         }
     }
 }
+
 

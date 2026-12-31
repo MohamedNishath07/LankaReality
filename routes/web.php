@@ -11,7 +11,6 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PropertyController as AdminPropertyController;
 use App\Http\Controllers\Admin\PropertyRequestController as AdminPropertyRequestController;
 use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\AdvertisementController;
 use App\Http\Controllers\Admin\HomepageController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
@@ -74,9 +73,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/property-requests/{propertyRequest}/reject', [AdminPropertyRequestController::class, 'reject'])->name('property-requests.reject');
         Route::delete('/property-requests/{propertyRequest}', [AdminPropertyRequestController::class, 'destroy'])->name('property-requests.destroy');
 
-        // Advertisements
-        Route::resource('advertisements', AdvertisementController::class);
-        Route::post('/advertisements/{advertisement}/toggle', [AdvertisementController::class, 'toggle'])->name('advertisements.toggle');
 
         // Homepage Management
         Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage.index');
@@ -106,3 +102,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.updatePassword');
     });
 });
+
+

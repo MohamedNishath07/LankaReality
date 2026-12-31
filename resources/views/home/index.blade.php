@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title')
+@section('title', '')
 @section('description', 'Find premium properties for sale and rent across Sri Lanka.')
 
 @section('content')
@@ -10,6 +10,10 @@
 
 @if($sectionMap->has('hero'))
     @include('home.partials.hero', ['section' => $sectionMap->get('hero'), 'settings' => $settings])
+@endif
+
+@if($slides['enabled'] && $slides['images'])
+    @include('home.partials.slideshow')
 @endif
 
 @if($sectionMap->has('search'))
@@ -44,3 +48,4 @@
     @include('home.partials.contact', ['section' => $sectionMap->get('contact'), 'settings' => $settings])
 @endif
 @endsection
+

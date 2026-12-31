@@ -13,6 +13,7 @@ class HomeController extends Controller
     public function index()
     {
         $settings = WebsiteSetting::allSettings();
+        $slides = WebsiteSetting::slideshow();
 
         $sections = HomepageSection::visible()->get();
 
@@ -33,6 +34,7 @@ class HomeController extends Controller
 
         return view('home.index', compact(
             'settings',
+            'slides',
             'sections',
             'featuredProperties',
             'latestProperties',

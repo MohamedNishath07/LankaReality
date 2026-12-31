@@ -13,7 +13,17 @@ class SettingRequest extends FormRequest
 
     public function rules(): array
     {
+        $image = ['file', 'image', 'mimes:jpeg,png,webp', 'max:2048'];
         return [
+            'slides' => ['sometimes', 'array:enabled,seconds,add,replace,remove'],
+            'slides.enabled' => ['required_with:slides', 'boolean'],
+            'slides.seconds' => ['required_with:slides', 'integer', 'between:3,30'],
+            'slides.add' => ['array', 'max:10'],
+            'slides.add.*' => $image,
+            'slides.replace' => ['array', 'max:10'],
+            'slides.replace.*' => $image,
+            'slides.remove' => ['array', 'max:10'],
+            'slides.remove.*' => ['boolean'],
             'website_name' => ['nullable', 'string', 'max:255'],
             'primary_color' => ['nullable', 'regex:/\A#[0-9A-Fa-f]{6}\z/'],
             'secondary_color' => ['nullable', 'regex:/\A#[0-9A-Fa-f]{6}\z/'],

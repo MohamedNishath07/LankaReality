@@ -26,6 +26,7 @@
     <form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf @method('PUT')
 
+        @include('admin.settings.slideshow')
         @foreach($settings as $group => $items)
             <div class="bg-white rounded-2xl shadow-sm border border-[#EEF2F6] p-6">
                 <h3 class="font-semibold text-[#142B45] mb-4 capitalize">{{ str_replace('_', ' ', $group) }}</h3>
